@@ -70,7 +70,7 @@ The Codex CLI ran on a ChatGPT subscription login, not on the API.
 
 ## Results
 
-- **Film:** 87.1 s, 1920×1080, 25 fps, loudness −16 LUFS, 18 parts. Scenes 9 and 11 and a parrot close-up were cut, because every take had a visible pop, morph or scale error (see the comments in `assemble.py`).
+- **Film:** 87.1 s, 1920×1080, 25 fps, 18 parts. Loudness is −17.3 LUFS integrated (the target was −16). Scenes 9 and 11 and a parrot close-up were cut, because every take had a visible pop, morph or scale error (see the comments in `assemble.py`).
 - **Budget:** the final production ran under a 700-credit cap. 699.82 credits were spent, and 0.18 were left. Refunded failures (MAGI-2 `nsfw` blocks on Scene 7) cost 0.
 - **QA:** Gemini made 19 full-film runs. Its verdicts are not deterministic: two runs on the same file gave "use, 0 defects" and "retake, 4 defects". Codex made 3 clean passes, and all 3 gave the verdict CLEAN. Codex also made 4 adversarial passes. Each of them found 1 new prop change across a cut, and 2 of these were fixed. See the [QA review summary](https://az9713.github.io/ai-animation-test-run/qa_review_summary.html).
 - **Known defects that are not fixed (no credits left):**
