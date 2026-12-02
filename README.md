@@ -1,5 +1,12 @@
 # Last Call — an AI-animation test run
 
+> [!IMPORTANT]
+> **This is a first trial run. Do not expect a polished film.** It was the first attempt to run the full
+> workflow end to end, with a small budget of 1,023 credits. Most shots got only 1 or 2 paid takes. The first full cost plan assumed
+> 4 takes per scene, and the budget was too small for that plan. The film has known continuity errors (listed under [Results](#results)).
+> It also has rough cuts where shots were trimmed to remove defects, and 2 scenes are missing.
+> The purpose was to test the process, the tools and the cost, not to make a finished short.
+
 **Watch the film:** <https://az9713.github.io/ai-animation-test-run/> (click the picture to play it).
 
 [![Last Call — click to watch](media/poster.jpg)](https://az9713.github.io/ai-animation-test-run/)
@@ -67,6 +74,41 @@ The loop for each shot:
 6. Claude edits the cut list in `assemble.py` and builds the film again. Then the review starts again.
 
 The Codex CLI ran on a ChatGPT subscription login, not on the API.
+
+## Models and cost
+
+All paid generation ran on Higgsfield, which bills in credits.
+
+| Use | Model (Higgsfield ID) | Price |
+|---|---|---|
+| Character, prop and location design sheets (66 images) | SOUL 2.0 (`soul_v2`), 2k | 0.12 credits per image |
+| Image edits and stills (text fixes, composites, reference stills) | Seedream 5.0 Pro (`seedream_v5_pro`) | 2.5 credits per edit |
+| Every video shot, with dialogue and sound effects generated in the same pass | MAGI-2 (`magi_2`), 1080p, 25 fps | 2.5 credits per second |
+| Music score (130 s instrumental) | ElevenLabs Music v2.5 (`elevenlabs_music_v2_5`) | 18.9 credits |
+| 1 re-voiced dialogue line | `seed_audio` voice clone | 0.5–0.6 credits per line |
+
+Seedance 2.5 was in the reference workflow, but this project did not use it. MAGI-2 cost less per second at 1080p (2.5 against 16 credits).
+
+**Higgsfield credits spent:**
+
+| Phase | Credits |
+|---|---|
+| Design images before the pilot | 23.64 |
+| MAGI-2 pilot (8 test shots) and a landing fix | 300 |
+| Production under the 700-credit cap (images, all scenes, retakes, music, voice) | 699.82 |
+| **Total** | **1,023.46** |
+
+The total is about **$54–57** at Higgsfield's top-up prices: $210.53 per 4,000 credits, or $55.56 per 1,000 credits.
+This is an estimate, because the price paid per credit on the subscription plan was not recorded.
+Refused MAGI-2 jobs (14 Scene 7 jobs blocked as `nsfw`) were refunded and cost 0.
+The footage that is in the final film cost about 315 credits; the rest went to tests, failed takes and retakes.
+The [development journey](DEVELOPMENT-JOURNEY.md#82-credit-ledger) has the line-by-line ledger.
+
+**Other tools (not billed in credits):**
+- Gemini `gemini-3.1-pro-preview` (Google AI API): 43 single-take reviews and 19 full-film reviews. These calls stopped when the project's monthly API spending cap was reached. The amount spent is not recorded.
+- Codex CLI: it ran on a ChatGPT subscription login, so there was no per-call API charge.
+- Claude Code (Opus) orchestrated the work. Its cost is not included here.
+- Free local tools: Blender 5.3 (headless previs), ffmpeg (edit, contact sheets, loudness), faster-whisper (checks that each dialogue line can be heard).
 
 ## Results
 
