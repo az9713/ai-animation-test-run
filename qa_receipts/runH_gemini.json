@@ -1,0 +1,28 @@
+{
+  "defects": [
+    {
+      "start_s": 23.5,
+      "end_s": 25.0,
+      "type": "clipping",
+      "severity": "minor",
+      "what": "Fingers clip into hair."
+    },
+    {
+      "start_s": 84.3,
+      "end_s": 89.3,
+      "type": "style",
+      "severity": "major",
+      "what": "Background changes to 2D illustration."
+    }
+  ],
+  "entertainment_1_10": 7,
+  "intent_met": true,
+  "clean_ranges": [
+    [0.0, 23.5],
+    [25.0, 84.3],
+    [89.3, 98.1]
+  ],
+  "verdict": "use",
+  "trim": "",
+  "summary": "High-quality animation matching reference designs. Minor clipping and an intentional 2D style shift noted."
+}

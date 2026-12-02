@@ -1,0 +1,54 @@
+=== batch 1 (0-44 s)
+  user (~\.codex\config.toml): `computer_use.windows.always_allowed_app_ids` is ignored.
+  user (~\.codex\config.toml): `profiles.default.sandbox_workspace_write` is ignored.
+warning: Codex is ignoring 2 unrecognized configuration settings. Check for typos or deprecated settings.
+  user (~\.codex\config.toml): `computer_use.windows.always_allowed_app_ids` is ignored.
+  user (~\.codex\config.toml): `profiles.default.sandbox_workspace_write` is ignored.
+warning: failed to parse plugin hooks config ~\.codex\plugins\cache\claude-plugins-official\code-modernization\1.1.0\hooks\hooks.json: unknown field `modules`, expected `description` or `hooks` at line 71 column 11
+warning: failed to parse plugin hooks config ~\.codex\plugins\cache\claude-community\next-steps\1.0.0\hooks\hooks.json: unknown field `modules`, expected `description` or `hooks` at line 1 column 11
+warning: clamping SessionEnd hook timeout to 3s in ~\.codex\plugins\cache\openai-codex\codex\1.0.6\hooks\hooks.json
+warning: clamping SessionEnd hook timeout to 3s in ~\.codex\plugins\cache\claude-plugins-official\vercel\0.56.0\hooks\hooks.json
+2026-12-02T08:56:21.804831Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer resource_metadata=\"https://mcp.fal.ai/.well-known/oauth-protected-resource/mcp-relay\"" })
+2026-12-02T08:56:21.911110Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer error=\"invalid_token\", error_description=\"No authorization provided\", resource_metadata=\"https://mcp.vercel.com/.well-known/oauth-protected-resource\"" })
+2026-12-02T08:56:24.482245Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer resource_metadata=\"https://mcp.fal.ai/.well-known/oauth-protected-resource/mcp-relay\"" })
+2026-12-02T08:56:24.577757Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer realm=\"OAuth\", resource_metadata=\"https://mcp.notion.com/.well-known/oauth-protected-resource/mcp\", scope=\"default\"" })
+2026-12-02T08:56:24.577757Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer error=\"invalid_token\", error_description=\"No authorization provided\", resource_metadata=\"https://mcp.vercel.com/.well-known/oauth-protected-resource\"" })
+2026-12-02T08:56:24.577796Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer realm=\"mcp\", resource_metadata=\"https://mcp.getrunpod.io/.well-known/oauth-protected-resource\"" })
+2026-12-02T08:56:26.199589Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:8000/mcp)")))
+warning: Exceeded skills context budget. All skill descriptions were removed and 245 additional skills were not included in the model-visible skills list.
+2026-12-02T08:56:28.484921Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:8000/mcp)")))
+2026-12-02T08:56:31.512989Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:8000/mcp)")))
+2026-12-02T08:57:39.764202Z ERROR codex_core::tools::router: error=collab spawn failed: no thread with id: 01a235f8-cfef-72e1-a1b6-fb83b2ff4a40
+codex
+VERDICT: CLEAN
+tokens used
+78,393
+VERDICT: CLEAN
+=== batch 2 (44-86 s)
+warning: Codex is ignoring 2 unrecognized configuration settings. Check for typos or deprecated settings.
+  user (~\.codex\config.toml): `computer_use.windows.always_allowed_app_ids` is ignored.
+  user (~\.codex\config.toml): `profiles.default.sandbox_workspace_write` is ignored.
+warning: Codex is ignoring 2 unrecognized configuration settings. Check for typos or deprecated settings.
+  user (~\.codex\config.toml): `computer_use.windows.always_allowed_app_ids` is ignored.
+  user (~\.codex\config.toml): `profiles.default.sandbox_workspace_write` is ignored.
+warning: failed to parse plugin hooks config ~\.codex\plugins\cache\claude-plugins-official\code-modernization\1.1.0\hooks\hooks.json: unknown field `modules`, expected `description` or `hooks` at line 71 column 11
+warning: failed to parse plugin hooks config ~\.codex\plugins\cache\claude-community\next-steps\1.0.0\hooks\hooks.json: unknown field `modules`, expected `description` or `hooks` at line 1 column 11
+warning: clamping SessionEnd hook timeout to 3s in ~\.codex\plugins\cache\openai-codex\codex\1.0.6\hooks\hooks.json
+warning: clamping SessionEnd hook timeout to 3s in ~\.codex\plugins\cache\claude-plugins-official\vercel\0.56.0\hooks\hooks.json
+2026-12-02T08:58:32.212928Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer resource_metadata=\"https://mcp.fal.ai/.well-known/oauth-protected-resource/mcp-relay\"" })
+2026-12-02T08:58:32.294010Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer error=\"invalid_token\", error_description=\"No authorization provided\", resource_metadata=\"https://mcp.vercel.com/.well-known/oauth-protected-resource\"" })
+2026-12-02T08:58:35.113209Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer resource_metadata=\"https://mcp.fal.ai/.well-known/oauth-protected-resource/mcp-relay\"" })
+2026-12-02T08:58:35.145643Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer realm=\"OAuth\", resource_metadata=\"https://mcp.notion.com/.well-known/oauth-protected-resource/mcp\", scope=\"default\"" })
+2026-12-02T08:58:35.199165Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer error=\"invalid_token\", error_description=\"No authorization provided\", resource_metadata=\"https://mcp.vercel.com/.well-known/oauth-protected-resource\"" })
+2026-12-02T08:58:35.243965Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer realm=\"mcp\", resource_metadata=\"https://mcp.getrunpod.io/.well-known/oauth-protected-resource\"" })
+2026-12-02T08:58:36.945977Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:8000/mcp)")))
+warning: Exceeded skills context budget. All skill descriptions were removed and 245 additional skills were not included in the model-visible skills list.
+2026-12-02T08:58:39.224275Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:8000/mcp)")))
+2026-12-02T08:58:42.262063Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (http://127.0.0.1:8000/mcp)")))
+codex
+VERDICT: CLEAN
+tokens used
+76,843
+VERDICT: CLEAN
+
+[exited with code 0]

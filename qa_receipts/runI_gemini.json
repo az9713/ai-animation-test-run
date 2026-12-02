@@ -1,0 +1,14 @@
+{
+  "defects": [],
+  "entertainment_1_10": 7,
+  "intent_met": true,
+  "clean_ranges": [
+    [
+      0.0,
+      98.167
+    ]
+  ],
+  "verdict": "use",
+  "trim": "",
+  "summary": "High-quality stylized animation. Characters match references perfectly. No significant technical defects observed. The narrative is surreal but readable."
+}

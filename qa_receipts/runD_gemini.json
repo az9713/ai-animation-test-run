@@ -1,0 +1,28 @@
+{
+  "defects": [
+    {
+      "start_s": 44.0,
+      "end_s": 46.0,
+      "type": "morphing",
+      "severity": "major",
+      "what": "Building signs display readable gibberish text."
+    },
+    {
+      "start_s": 83.0,
+      "end_s": 84.0,
+      "type": "physics",
+      "severity": "major",
+      "what": "Parachutes and lines pop into frame without deployment."
+    }
+  ],
+  "entertainment_1_10": 7,
+  "intent_met": true,
+  "clean_ranges": [
+    [0.0, 43.0],
+    [47.0, 82.0],
+    [85.0, 120.0]
+  ],
+  "verdict": "use_with_trim",
+  "trim": "",
+  "summary": "Entertaining short that meets intent. Contains visible gibberish text on signs and a missing parachute deployment animation."
+}

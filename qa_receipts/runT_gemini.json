@@ -1,0 +1,44 @@
+{
+  "defects": [
+    {
+      "start_s": 12.833,
+      "end_s": 13.5,
+      "type": "physics",
+      "severity": "major",
+      "what": "The boy's phone disappears from his hand as he turns to the ticket agent."
+    },
+    {
+      "start_s": 28.167,
+      "end_s": 29.5,
+      "type": "morphing",
+      "severity": "critical",
+      "what": "Background characters hit by the cart morph into multiple bodies and papers that pop in and out of existence."
+    },
+    {
+      "start_s": 41.333,
+      "end_s": 42.0,
+      "type": "physics",
+      "severity": "critical",
+      "what": "A bride and groom suddenly pop into existence on the rooftop behind the boy."
+    },
+    {
+      "start_s": 106.167,
+      "end_s": 107.0,
+      "type": "physics",
+      "severity": "major",
+      "what": "Parachutes instantly appear above the characters without any deployment animation."
+    }
+  ],
+  "entertainment_1_10": 7,
+  "intent_met": true,
+  "clean_ranges": [
+    [0.0, 12.5],
+    [14.0, 27.5],
+    [30.0, 40.5],
+    [42.5, 105.5],
+    [107.5, 125.0]
+  ],
+  "verdict": "retake",
+  "trim": "",
+  "summary": "The short film features excellent stylized animation and character designs that match the references well. However, there are several critical continuity and physics errors, including objects and characters popping in and out of existence (the phone, the bride and groom, the parachutes) and a messy background collision."
+}

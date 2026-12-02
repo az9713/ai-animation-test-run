@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Last Call review</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --text2:#cbd5e1; --muted:#94a3b8; --pick:#fb923c; --ok:#2dd4bf; --line:#334155; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui, sans-serif; }
+  header { padding:16px; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--bg); z-index:2; }
+  header h1 { margin:0; font-size:18px; }
+  header nav a { color:var(--ok); margin-right:12px; font-size:13px; }
+  main { padding:16px; max-width:1400px; margin:auto; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; margin-bottom:16px; }
+  h2 { margin:0 0 4px; font-size:16px; }
+  p.note { margin:0 0 12px; color:var(--text2); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px; }
+  figure { margin:0; border:2px solid var(--line); border-radius:6px; overflow:hidden; background:#0b1222; }
+  figure.pick { border-color:var(--pick); }
+  figure img, video { width:100%; display:block; }
+  figcaption { padding:4px 8px; font-size:13px; color:var(--muted); }
+  figure.pick figcaption { color:var(--pick); font-weight:600; }
+  video { max-width:960px; border-radius:6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Last Call — review page</h1>
+  <nav><a href="#s4p1">1. Scene 4 part 1</a><a href="#images">2. Image picks</a><a href="#s8">3. Scene 8</a><a href="#s4p23">4. Scene 4 parts 2–3</a><a href="#s12">5. Scene 12</a><a href="#s9">6. Scene 9</a><a href="#s2">7. Scene 2</a><a href="#s5">8. Scene 5</a><a href="#s11">9. Scene 11</a><a href="#s1">10. Scene 1</a><a href="#s6">11. Scene 6</a><a href="#s10">12. Scene 10</a></nav>
+  <p class="note" style="margin:4px 0 0">Orange border = Claude's pick. Click an image to open it full size.</p>
+</header>
+<main>
+  <section id="s4p1">
+    <h2>1. Scene 4 part 1 — take 1 (20 credits)</h2>
+    <p class="note">Check: Theo's look, the yell in the audio, the camera height, his feet at the bottom edge, his drift from the left third to centre-right.</p>
+    <video controls src="assets/scene04/s4p1_t1.mp4"></video>
+    <div class="grid" style="margin-top:10px">
+      <figure><a href="assets/scene04/s4p1_t1_sheet.jpg" target="_blank"><img loading="lazy" src="assets/scene04/s4p1_t1_sheet.jpg"></a><figcaption>12 frames of this take</figcaption></figure>
+      <figure><a href="assets/A3/A3_v3_sheet.jpg" target="_blank"><img loading="lazy" src="assets/A3/A3_v3_sheet.jpg"></a><figcaption>A3 character sheet, for comparison</figcaption></figure>
+    </div>
+  </section>
+  <div id="images"></div>
+  <section id="s8">
+    <h2>3. Scene 8 — take 1 (10 credits)</h2>
+    <p class="note">Check: Okto face first with the air jet, the crew order (should be bride, boy, groom left to right; this take has bride, groom, boy), Okto's size (much bigger than the pink cube in the previs), no building hides him.</p>
+    <video controls src="assets/scene08/s8_t1.mp4"></video>
+    <div class="grid" style="margin-top:10px">
+      <figure><a href="assets/scene08/s8_t1_sheet.jpg" target="_blank"><img loading="lazy" src="assets/scene08/s8_t1_sheet.jpg"></a><figcaption>12 frames of this take</figcaption></figure>
+      <figure><a href="assets/scene08/s8_t1_crew_2.3s.jpg" target="_blank"><img loading="lazy" src="assets/scene08/s8_t1_crew_2.3s.jpg"></a><figcaption>Crew close-up at 2.3 s</figcaption></figure>
+    </div>
+  </section>
+  <section id="s4p23">
+    <h2>4. Scene 4 parts 2–3 — take 1 (22.5 credits)</h2>
+    <p class="note">Check: three shots with cuts near 3 s and 6 s, left-to-right travel in all three, the resident's overflowing water, the tiny silhouette in shot 3. The face frames at 0.7 s, 1.4 s and 2.2 s are candidates for Scene 11 @Image 1.</p>
+    <video controls src="assets/scene04/s4p23_t1.mp4"></video>
+    <div class="grid" style="margin-top:10px">
+      <figure><a href="assets/scene04/s4p23_t1_sheet.jpg" target="_blank"><img loading="lazy" src="assets/scene04/s4p23_t1_sheet.jpg"></a><figcaption>12 frames of this take</figcaption></figure>
+      <figure><a href="assets/scene04/s4p23_t1_f0.7.jpg" target="_blank"><img loading="lazy" src="assets/scene04/s4p23_t1_f0.7.jpg"></a><figcaption>Frame 0.7 s</figcaption></figure>
+      <figure><a href="assets/scene04/s4p23_t1_f1.4.jpg" target="_blank"><img loading="lazy" src="assets/scene04/s4p23_t1_f1.4.jpg"></a><figcaption>Frame 1.4 s</figcaption></figure>
+      <figure><a href="assets/scene04/s4p23_t1_f2.2.jpg" target="_blank"><img loading="lazy" src="assets/scene04/s4p23_t1_f2.2.jpg"></a><figcaption>Frame 2.2 s</figcaption></figure>
+    </div>
+  </section>
+  <section id="s12">
+    <h2>5. Scene 12 — take 1 (15 credits)</h2>
+    <p class="note">Check: the line "parrot's passport" (a speech-to-text pass heard "parent's" — listen), reaction order calm → shock → pupils to the cage → parrot's crest up. The background people look more realistic than the cast.</p>
+    <video controls src="assets/scene12/s12_t1.mp4"></video>
+    <div class="grid" style="margin-top:10px">
+      <figure><a href="assets/scene12/s12_t1_sheet.jpg" target="_blank"><img loading="lazy" src="assets/scene12/s12_t1_sheet.jpg"></a><figcaption>12 frames of this take</figcaption></figure>
+      <figure><a href="assets/scene12/s12_t1_last.jpg" target="_blank"><img loading="lazy" src="assets/scene12/s12_t1_last.jpg"></a><figcaption>Last frame (the double freeze)</figcaption></figure>
+    </div>
+  </section>
+  <section id="s9">
+    <h2>6. Scene 9 — take 1 (12.5 credits)</h2>
+    <p class="note">First scene made with two registrar stills instead of the A13 video. Check: the couple's faces come very close in the first 2 s (the prompt asks for a clear gap), Okto crosses left to right behind them, robe + chain + ledger blown away, tattoos, the cover-up pose.</p>
+    <video controls src="assets/scene09/s9_t1.mp4"></video>
+    <div class="grid" style="margin-top:10px">
+      <figure><a href="assets/scene09/s9_t1_sheet.jpg" target="_blank"><img loading="lazy" src="assets/scene09/s9_t1_sheet.jpg"></a><figcaption>12 frames of this take</figcaption></figure>
+      <figure><a href="assets/scene09/s9_t1_last.jpg" target="_blank"><img loading="lazy" src="assets/scene09/s9_t1_last.jpg"></a><figcaption>Last frame (cover-up)</figcaption></figure>
+    </div>
+  </section>
+  <section id="s2">
+    <h2>7. Scene 2 — take 1 (35 credits)</h2>
+    <p class="note">Check: the three lines (speech-to-text heard "Your passport, please?", "Sure, sure. One sec.", "No! No! No!"), cuts at 2.3 / 4.2 / 6.7 / 11.0 s (asked 2.5 / 4 / 7 / 11), the agent's tired politeness, the calm search before the realization. Shot 5 is so wide that Theo is a few pixels tall: the shout has no visible face.</p>
+    <video controls src="assets/scene02/s2_t1.mp4"></video>
+    <div class="grid" style="margin-top:10px">
+      <figure><a href="assets/scene02/s2_t1_sheet.jpg" target="_blank"><img loading="lazy" src="assets/scene02/s2_t1_sheet.jpg"></a><figcaption>1 frame per second</figcaption></figure>
+      <figure><a href="assets/scene02/s2_t1_f12.5.jpg" target="_blank"><img loading="lazy" src="assets/scene02/s2_t1_f12.5.jpg"></a><figcaption>Shot 5 at 12.5 s (the shout)</figcaption></figure>
+    </div>
+  </section>
+  <section id="s5">
+    <h2>8. Scene 5 — take 1 (25 credits)</h2>
+    <p class="note">Check: acrobats drop in, groom and bride land as a pair, the weave and dodges, the final knee slide under the overhead club, flying kick and unicycle, then under the crossed clubs and up running. Theo's raincoat reads beige from behind in the backlight.</p>
+    <video controls src="assets/scene05/s5_t1.mp4"></video>
+    <div class="grid" style="margin-top:10px">
+      <figure><a href="assets/scene05/s5_t1_sheet.jpg" target="_blank"><img loading="lazy" src="assets/scene05/s5_t1_sheet.jpg"></a><figcaption>16 frames of this take</figcaption></figure>
+    </div>
+  </section>
+  <section id="s11">
+    <h2>9. Scene 11 — take 1 (30 credits; still for @Image 1: 2.5)</h2>
+    <p class="note">Check: passport foreground, door entrance, cut at 7.1 s, the grab, the exhale, the grin and the "YES!" (speech-to-text heard "Yes!"; it also heard "Who?" at 0–2 s, probably breath). He thrusts the passport up in one hand, not both fists.</p>
+    <video controls src="assets/scene11/s11_t1.mp4"></video>
+    <div class="grid" style="margin-top:10px">
+      <figure><a href="assets/scene11/s11_t1_sheet.jpg" target="_blank"><img loading="lazy" src="assets/scene11/s11_t1_sheet.jpg"></a><figcaption>16 frames of this take</figcaption></figure>
+      <figure><a href="assets/scene11/s11_img1_exhausted.jpg" target="_blank"><img loading="lazy" src="assets/scene11/s11_img1_exhausted.jpg"></a><figcaption>@Image 1: exhausted Theo (Seedream)</figcaption></figure>
+      <figure><a href="assets/scene01/s1_stills_contact.jpg" target="_blank"><img loading="lazy" src="assets/scene01/s1_stills_contact.jpg"></a><figcaption>Scene 1 @Image 1–3 (Seedream), for the Scene 1 take still running</figcaption></figure>
+    </div>
+  </section>
+  <section id="s1">
+    <h2>10. Scene 1 — take 1 (37.5 credits; 3 stills 7.5)</h2>
+    <p class="note">Check: one continuous follow shot, the phone call, gift box, cage, all five lines in order. The check-in agent here is a young woman in a pilot-style cap, not the Scene 2 agent: cut before about 13.3 s so Scene 2 opens on his line.</p>
+    <video controls src="assets/scene01/s1_t1.mp4"></video>
+    <div class="grid" style="margin-top:10px">
+      <figure><a href="assets/scene01/s1_t1_sheet.jpg" target="_blank"><img loading="lazy" src="assets/scene01/s1_t1_sheet.jpg"></a><figcaption>16 frames</figcaption></figure>
+      <figure><a href="assets/scene01/s1_t1_f13.5.jpg" target="_blank"><img loading="lazy" src="assets/scene01/s1_t1_f13.5.jpg"></a><figcaption>The agent at 13.5 s</figcaption></figure>
+      <figure><a href="assets/scene01/s1_stills_contact.jpg" target="_blank"><img loading="lazy" src="assets/scene01/s1_stills_contact.jpg"></a><figcaption>@Image 1–3 stills</figcaption></figure>
+    </div>
+  </section>
+  <section id="s6">
+    <h2>11. Scene 6 — takes 1 and 2 (20 credits each)</h2>
+    <p class="note">Check: all four balloons, the construction tower with crane, crowd, Okto face right. Very little motion in 8 s; troupe on the roof, not the third level; Theo much bigger than a grain. Take 1 has a little more glide; Claude's pick: take 1.</p>
+    <video controls src="assets/scene06/s6_t1.mp4"></video>
+    <video controls src="assets/scene06/s6_t2.mp4"></video>
+    <div class="grid" style="margin-top:10px">
+      <figure><a href="assets/scene06/s6_t2_sheet.jpg" target="_blank"><img loading="lazy" src="assets/scene06/s6_t2_sheet.jpg"></a><figcaption>Take 2, 12 frames</figcaption></figure>
+      <figure><a href="assets/scene06/s6_t1_sheet.jpg" target="_blank"><img loading="lazy" src="assets/scene06/s6_t1_sheet.jpg"></a><figcaption>Take 1, 12 frames</figcaption></figure>
+    </div>
+  </section>
+  <section id="s10">
+    <h2>12. Scene 10 — takes 1 and 2 (52.5 credits each)</h2>
+    <p class="note">Check: speck → trio, split-screen catch (both takes draw a black seam line and handshake-like grips), canopies, the heart, the wake-up and the line. Take 1 has the full line with "Um"; take 2 shows Theo upside-down for a moment in shot 3. Claude's pick: take 1.</p>
+    <video controls src="assets/scene10/s10_t1.mp4"></video>
+    <video controls src="assets/scene10/s10_t2.mp4"></video>
+    <div class="grid" style="margin-top:10px">
+      <figure><a href="assets/scene10/s10_t1_sheet.jpg" target="_blank"><img loading="lazy" src="assets/scene10/s10_t1_sheet.jpg"></a><figcaption>Take 1, 20 frames</figcaption></figure>
+      <figure><a href="assets/scene10/s10_t2_sheet.jpg" target="_blank"><img loading="lazy" src="assets/scene10/s10_t2_sheet.jpg"></a><figcaption>Take 2, 20 frames</figcaption></figure>
+    </div>
+  </section>
+</main>
+<script>
+// [title, note, pick, all candidates]; files are assets/images/<id>.jpg
+const groups = [
+  ["City (Scenes 4 parts 2–3, 5, 7, 8, 9)", "Watercolour. Curved building in front, boulevard to the vanishing point.", "212", ["211","212","213","214"]],
+  ["Terminal (Scene 2)", "Arched windows on the right, desks on the left.", "222", ["221","222","223","224"]],
+  ["Apartment (Scene 11)", "Door with frosted side window, monstera, yellow table, red stools.", "233", ["231","232","233","234"]],
+  ["Sky (Scene 10)", "241/242: first run had a sun disc. 243 has only a tiny dot.", "243", ["241","242","243","244"]],
+  ["Noodle base", "253 faces right, the same way as Okto in Scene 6.", "253", ["251","252","253","254"]],
+  ["Noodle with collar (Seedream edit of 253)", "", "501", ["501"]],
+  ["Snail + rocket on one sheet (Scene 6)", "", "263", ["261","262","263","264"]],
+  ["Street crowd (Scenes 6, 7)", "271 was blocked by the safety filter.", "274", ["272","273","274"]],
+  ["Elderly couple (Scene 9)", "", "282", ["281","282","283","284"]],
+  ["Registrar, dressed (Scene 9)", "", "291", ["291","292","293","294"]],
+  ["Registrar, swimsuit (Seedream edit of 291)", "", "502", ["502"]],
+  ["Pistachio (Scene 12)", "301–304 looked like photographs; 305–308 are the re-run.", "307", ["301","302","303","304","305","306","307","308"]],
+  ["Juggling club (Scene 5)", "", "331", ["331","332"]],
+  ["Birdcage (Scenes 2, 12)", "", "341", ["341","342"]],
+  ["Suitcase (Scenes 2, 12)", "", "351", ["351","352"]],
+  ["Backpack (Scene 2)", "", "361", ["361","362"]],
+  ["Passport (Scene 11)", "371/372 say 'PASSORT'. 503 is the text fix of 372.", "503", ["371","372","503"]],
+  ["Boarding pass (Scene 12)", "Small text is unreadable on both.", "381", ["381","382"]],
+  ["Okto back view (Seedream)", "", "401", ["401"]],
+  ["Okto scale sheet, Scene 6 @Image 10 (Seedream)", "", "402", ["402"]],
+  ["Construction site, Scene 6 @Image 9 (Seedream from the Blender layout)", "", "403", ["403"]],
+  ["Parade arrangement, Scene 7 @Image 8", "311/312 (text only) drew Okto upright; 602 is a Seedream composite.", "602", ["311","312","602"]],
+  ["Finished parade, Scene 6 @Image 11 (master)", "321–324 (text only) got Okto wrong; 603 is a Seedream composite on the previs layout.", "603", ["321","322","323","324","603"]],
+  ["Hole and air, Scene 7 @Image 9", "601 put the hole next to the hat; 604 moved it onto the body (square format).", "604", ["601","604"]],
+  ["Five-person crowd (Scene 12)", "Crop of the passenger sheet: 6 people (5 + stroller child).", "five_crowd_crop", ["five_crowd_crop"]],
+];
+const root = document.getElementById("images");
+root.insertAdjacentHTML("beforeend", '<h2 style="margin:0 0 12px">2. Image picks</h2>');
+for (const [title, note, pick, ids] of groups) {
+  const figs = ids.map(id => {
+    const src = `assets/images/${id}.jpg`;
+    return `<figure class="${id === pick ? "pick" : ""}"><a href="${src}" target="_blank"><img loading="lazy" src="${src}"></a><figcaption>${id}${id === pick ? " — pick" : ""}</figcaption></figure>`;
+  }).join("");
+  root.insertAdjacentHTML("beforeend", `<section><h2>${title}</h2>${note ? `<p class="note">${note}</p>` : ""}<div class="grid">${figs}</div></section>`);
+}
+</script>
+</body>
+</html>

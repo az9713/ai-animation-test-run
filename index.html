@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>Last Call</title>
+<meta property="og:image" content="media/poster.jpg">
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--soft:#cbd5e1;--muted:#94a3b8;--a1:#fb923c;--a2:#2dd4bf;--line:#334155}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,Segoe UI,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:28px 16px 48px}
+h1{margin:0;font-size:28px} .muted{color:var(--muted)}
+.player{position:relative;margin:20px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.player video{width:100%;height:100%;display:block}
+.play{position:absolute;inset:0;border:0;padding:0;cursor:pointer;background:none}
+.play img{width:100%;height:100%;object-fit:cover;display:block}
+.play span{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(15,23,42,.75);border:2px solid var(--a1)}
+.play span::after{content:"";position:absolute;left:33px;top:24px;border-left:28px solid var(--a1);border-top:18px solid transparent;border-bottom:18px solid transparent}
+.play:hover span,.play:focus-visible span{background:rgba(251,146,60,.25)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;color:var(--soft);text-decoration:none}
+a.card:hover{border-color:var(--a2)} a.card b{color:var(--a2);display:block;margin-bottom:4px}
+</style></head><body><main>
+<h1>Last Call</h1>
+<p class="muted">An 87-second animated short. Made with Higgsfield (images and MAGI-2 video), and edited by Claude Code. Gemini and Codex reviewed it for quality, consistency and physics.</p>
+<div class="player">
+  <video id="v" src="media/last_call.mp4" poster="media/poster.jpg" preload="none" playsinline></video>
+  <button class="play" id="p" aria-label="Play the film"><img src="media/poster.jpg" alt="Theo skydives hand in hand with the bride and groom above the clouds"><span></span></button>
+</div>
+<div class="grid">
+  <a class="card" href="qa_review_summary.html"><b>QA reviews</b>Gemini (19 full-film runs) and Codex (7 passes), with findings and fixes.</a>
+  <a class="card" href="last-call-prompt-library.html"><b>Prompt library</b>Story, cast, workflow rules, asset and scene prompts, budget.</a>
+  <a class="card" href="review.html"><b>Take review</b>Generated images and video takes, with the picks.</a>
+  <a class="card" href="https://github.com/az9713/ai-animation-test-run#readme"><b>README</b>The roles of Claude, Higgsfield, Gemini and Codex.</a>
+  <a class="card" href="https://github.com/az9713/ai-animation-test-run/blob/main/DEVELOPMENT-JOURNEY.md"><b>Development journey</b>The full build record, with failures and costs.</a>
+</div>
+</main><script>
+const v=document.getElementById('v'),p=document.getElementById('p');
+p.onclick=()=>{p.remove();v.controls=true;v.play();};
+</script></body></html>

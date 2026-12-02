@@ -1,0 +1,20 @@
+{
+  "defects": [
+    {
+      "start_s": 71.0,
+      "end_s": 82.8,
+      "type": "physics",
+      "severity": "major",
+      "what": "Parachute strings float unattached above the characters."
+    }
+  ],
+  "entertainment_1_10": 6,
+  "intent_met": true,
+  "clean_ranges": [
+    [0.0, 70.9],
+    [82.9, 88.0]
+  ],
+  "verdict": "use_with_trim",
+  "trim": "0.0-70.9, 82.9-88.0",
+  "summary": "Stylized short with a clear narrative. Characters match references well. A major physics issue occurs during the fall sequence where parachutes are not attached."
+}

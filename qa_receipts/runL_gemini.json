@@ -1,0 +1,11 @@
+{
+  "defects": [],
+  "entertainment_1_10": 7,
+  "intent_met": true,
+  "clean_ranges": [
+    [0.0, 128.834]
+  ],
+  "verdict": "use",
+  "trim": "",
+  "summary": "High-quality stylized 3D animation. Characters match references consistently. The narrative of a boy's daydream at the airport counter is clear and well-executed. No significant technical defects observed."
+}

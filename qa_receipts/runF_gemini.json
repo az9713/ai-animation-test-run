@@ -1,0 +1,27 @@
+{
+  "defects": [
+    {
+      "start_s": 64.8,
+      "end_s": 66.5,
+      "type": "identity",
+      "severity": "major",
+      "what": "Officiant's clothes instantly change from a red robe to a striped swimsuit after the balloon crash."
+    },
+    {
+      "start_s": 108.5,
+      "end_s": 110.5,
+      "type": "morphing",
+      "severity": "major",
+      "what": "The bird in the cage abruptly changes from a smooth parrot to a spiky-crested bird."
+    }
+  ],
+  "entertainment_1_10": 6,
+  "intent_met": true,
+  "clean_ranges": [
+    [0.0, 64.5],
+    [67.0, 108.0]
+  ],
+  "verdict": "retake",
+  "trim": "",
+  "summary": "Entertaining stylized short with fun cartoon physics, but marred by a jarring clothing continuity error and a character model swap at the end."
+}

@@ -1,0 +1,11 @@
+{
+  "defects": [],
+  "entertainment_1_10": 7,
+  "intent_met": true,
+  "clean_ranges": [
+    [0.0, 115.0]
+  ],
+  "verdict": "use",
+  "trim": "",
+  "summary": "The clip successfully executes the intended story with consistent stylized 3D animation. Characters and props match the provided references, and no significant technical or continuity defects were observed."
+}

@@ -1,0 +1,20 @@
+{
+  "defects": [
+    {
+      "start_s": 69.8,
+      "end_s": 70.2,
+      "type": "physics",
+      "severity": "major",
+      "what": "Parachutes instantly pop into existence without any deployment animation."
+    }
+  ],
+  "entertainment_1_10": 7,
+  "intent_met": true,
+  "clean_ranges": [
+    [0.0, 69.7],
+    [70.3, 88.0]
+  ],
+  "verdict": "retake",
+  "trim": "",
+  "summary": "Imaginative short with clear storytelling and good character consistency. The dream sequence is stylized and chaotic, but the instant parachute pop-in needs a transition."
+}

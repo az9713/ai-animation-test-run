@@ -1,0 +1,35 @@
+{
+  "defects": [
+    {
+      "start_s": 76.0,
+      "end_s": 78.0,
+      "type": "physics",
+      "severity": "major",
+      "what": "Parachutes and lines pop into existence; characters lack packs."
+    },
+    {
+      "start_s": 89.0,
+      "end_s": 96.0,
+      "type": "physics",
+      "severity": "major",
+      "what": "Boy is rendered at miniature scale compared to the room and passport."
+    },
+    {
+      "start_s": 96.0,
+      "end_s": 98.0,
+      "type": "morphing",
+      "severity": "critical",
+      "what": "Giant passport instantly shrinks to fit in the boy's hands between cuts."
+    }
+  ],
+  "entertainment_1_10": 7,
+  "intent_met": true,
+  "clean_ranges": [
+    [0.0, 75.0],
+    [79.0, 88.0],
+    [99.0, 110.0]
+  ],
+  "verdict": "retake",
+  "trim": "",
+  "summary": "Imaginative short with good animation. A critical continuity error occurs when a giant passport instantly shrinks to fit the boy's hands. Parachutes also pop into existence without packs."
+}

@@ -1,0 +1,37 @@
+{
+  "defects": [
+    {
+      "start_s": 15.333,
+      "end_s": 16.0,
+      "type": "clipping",
+      "severity": "major",
+      "what": "Boy's finger clips through his glasses frame."
+    },
+    {
+      "start_s": 57.167,
+      "end_s": 58.0,
+      "type": "clipping",
+      "severity": "major",
+      "what": "Striped men clip into each other when landing on the balloon valve."
+    }
+  ],
+  "entertainment_1_10": 6,
+  "intent_met": true,
+  "clean_ranges": [
+    [
+      0.0,
+      15.333
+    ],
+    [
+      16.0,
+      57.167
+    ],
+    [
+      58.0,
+      128.834
+    ]
+  ],
+  "verdict": "use_with_trim",
+  "trim": "0.0-15.333, 16.0-57.167, 58.0-128.834",
+  "summary": "Imaginative short with excellent character consistency matching the references. Two noticeable clipping errors require trimming."
+}

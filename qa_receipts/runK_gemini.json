@@ -1,0 +1,57 @@
+{
+  "defects": [
+    {
+      "start_s": 0.0,
+      "end_s": 14.0,
+      "type": "morphing",
+      "severity": "major",
+      "what": "The face on the phone screen constantly morphs and changes features."
+    },
+    {
+      "start_s": 23.0,
+      "end_s": 26.0,
+      "type": "clipping",
+      "severity": "major",
+      "what": "The boy's fingers clip deeply into the geometry of his hair."
+    },
+    {
+      "start_s": 26.0,
+      "end_s": 30.0,
+      "type": "physics",
+      "severity": "major",
+      "what": "The Segway morphs, and the officer's fall lacks proper physics."
+    },
+    {
+      "start_s": 38.0,
+      "end_s": 40.0,
+      "type": "physics",
+      "severity": "critical",
+      "what": "Water from the watering can misses the pot and clips through the window sill."
+    },
+    {
+      "start_s": 43.0,
+      "end_s": 46.0,
+      "type": "morphing",
+      "severity": "major",
+      "what": "The acrobats' bodies stretch and distort unnaturally during flips."
+    },
+    {
+      "start_s": 84.0,
+      "end_s": 90.0,
+      "type": "anatomy",
+      "severity": "major",
+      "what": "The ticket agent's hand and fingers morph indistinctly when taking the passport."
+    }
+  ],
+  "entertainment_1_10": 4,
+  "intent_met": true,
+  "clean_ranges": [
+    [14.0, 23.0],
+    [30.0, 38.0],
+    [40.0, 43.0],
+    [46.0, 84.0]
+  ],
+  "verdict": "retake",
+  "trim": "",
+  "summary": "The video suffers from frequent AI artifacts, including morphing faces, severe clipping, and unnatural body distortions. A critical physics error occurs with the watering can. The visual style is consistent with the references, but the disjointed narrative and technical flaws require a retake."
+}

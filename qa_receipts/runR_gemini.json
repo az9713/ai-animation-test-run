@@ -1,0 +1,37 @@
+{
+  "defects": [
+    {
+      "start_s": 43.0,
+      "end_s": 43.5,
+      "type": "clipping",
+      "severity": "major",
+      "what": "Striped man's leg clips through the boy's head during a flip."
+    },
+    {
+      "start_s": 112.0,
+      "end_s": 120.0,
+      "type": "physics",
+      "severity": "major",
+      "what": "Parachute lines attach directly to characters' backs without visible harnesses."
+    }
+  ],
+  "entertainment_1_10": 7,
+  "intent_met": true,
+  "clean_ranges": [
+    [
+      0.0,
+      42.9
+    ],
+    [
+      43.6,
+      111.9
+    ],
+    [
+      120.1,
+      126.8
+    ]
+  ],
+  "verdict": "use_with_trim",
+  "trim": "00:00-00:42, 00:44-01:11, 01:20-01:26",
+  "summary": "Entertaining short with a clear narrative and good character consistency. A few technical errors in the fantasy sequence require trimming."
+}

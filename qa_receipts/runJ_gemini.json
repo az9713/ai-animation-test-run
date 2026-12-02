@@ -1,0 +1,35 @@
+{
+  "defects": [
+    {
+      "start_s": 16.0,
+      "end_s": 21.0,
+      "type": "clipping",
+      "severity": "major",
+      "what": "Boy's hands and fingers clip through and merge with the backpack fabric."
+    },
+    {
+      "start_s": 68.0,
+      "end_s": 72.0,
+      "type": "anatomy",
+      "severity": "major",
+      "what": "Characters' hands blend together into an undefined mass while holding hands."
+    },
+    {
+      "start_s": 84.0,
+      "end_s": 90.0,
+      "type": "morphing",
+      "severity": "major",
+      "what": "Text on the ticket/passport is unreadable gibberish."
+    }
+  ],
+  "entertainment_1_10": 6,
+  "intent_met": true,
+  "clean_ranges": [
+    [0.0, 15.0],
+    [22.0, 67.0],
+    [73.0, 83.0]
+  ],
+  "verdict": "use_with_trim",
+  "trim": "0-15, 22-67, 73-83",
+  "summary": "Surreal dream sequence with good character consistency. Main issues are AI artifacts: hands clipping through a backpack, hands melting together, and gibberish text on a prop."
+}

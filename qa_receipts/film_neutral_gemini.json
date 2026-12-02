@@ -1,0 +1,26 @@
+{
+  "defects": [
+    {
+      "start_s": 94.0,
+      "end_s": 106.0,
+      "type": "physics",
+      "severity": "critical",
+      "what": "Severe scale error: passport is giant relative to the room. Boy enters scaled to room, then abruptly cuts to giant size."
+    }
+  ],
+  "entertainment_1_10": 5,
+  "intent_met": true,
+  "clean_ranges": [
+    [
+      0.0,
+      94.0
+    ],
+    [
+      106.0,
+      115.0
+    ]
+  ],
+  "verdict": "use_with_trim",
+  "trim": "0.0-94.0, 106.0-115.0",
+  "summary": "High-quality stylized rendering matching references. The narrative is disjointed. A critical scale and continuity error occurs in the room scene."
+}

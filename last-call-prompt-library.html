@@ -1,0 +1,1159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Last Call Prompt Library</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--soft:#cbd5e1;--muted:#94a3b8;--a1:#fb923c;--a2:#2dd4bf;--b1:#1e293b;--b2:#334155}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:32px 16px 80px}
+h1{font-size:2rem;margin:0 0 4px;color:var(--a1)}
+h2{margin:48px 0 12px;padding-top:12px;border-top:1px solid var(--b2);color:var(--a2)}
+h3{margin:28px 0 6px;color:var(--a1)}
+p,li{color:var(--soft)}
+.sub{color:var(--muted);margin:0 0 20px}
+nav{background:var(--card);border:1px solid var(--b2);border-radius:10px;padding:12px 18px;margin:20px 0}
+nav a{color:var(--a2);text-decoration:none}
+nav ol{margin:0;padding-left:20px;columns:2}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.92rem;display:block;overflow-x:auto}
+th,td{border:1px solid var(--b2);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--card);color:var(--a2)}
+td{color:var(--soft)}
+.card{background:var(--card);border:1px solid var(--b2);border-radius:10px;padding:14px 16px;margin:14px 0}
+.meta{font-size:.9rem;color:var(--muted);margin:4px 0}
+.meta b{color:var(--soft)}
+.wrap{position:relative}
+pre.p{white-space:pre-wrap;word-wrap:break-word;background:#0b1222;border:1px solid var(--b2);border-radius:8px;padding:14px;margin:8px 0 0;font:13px/1.55 ui-monospace,Consolas,monospace;color:#e2e8f0;max-height:520px;overflow:auto}
+button.cp{position:absolute;top:8px;right:8px;background:var(--b2);color:var(--text);border:0;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:.8rem}
+button.cp:hover{background:var(--a2);color:#0f172a}
+.note{border:1px solid var(--b2);padding:8px 12px;background:#172033;border-radius:8px;margin:10px 0}
+code{color:var(--a2)}
+.sw{display:inline-block;width:11px;height:11px;border-radius:2px;border:1px solid var(--b2);vertical-align:middle;margin-right:5px}
+</style>
+</head>
+<body>
+<main>
+<h1>Last Call — Adapted Workflow and Prompt Library</h1>
+<p class="sub">An adaptation of the <i>Passport Rush</i> production (Higgsfield Animation, blog of Nov 10 2026, video breakdown <code>qqX2U9uk4Pg</code>) to the same story with a new cast. Tools: SOUL 2.0, Seedream 5.0 Pro, Seedance 2.5, Blender previs, Claude for every prompt. No generations were run to make this page.</p>
+<div class="note"><b>Video model decision (2026-11-30): MAGI-2 only.</b> Make every video on this page with MAGI-2 (<code>magi_2</code>), not Seedance 2.5. Where a heading or note says "Seedance 2.5", use MAGI-2 with the settings in <a href="#magi">section 8</a>. Lessons that name Seedance are from the source and are not yet proven on MAGI-2. Scene 12 has a MAGI-2 variant that replaces the Seedance background edit.</div>
+
+<nav><b>Contents</b>
+<ol>
+<li><a href="#story">Story and beat map</a></li>
+<li><a href="#cast">Cast map</a></li>
+<li><a href="#workflow">Workflow and lessons</a></li>
+<li><a href="#assets">Stage 1 — asset prompts</a></li>
+<li><a href="#previs">Blender previs specs</a></li>
+<li><a href="#scenes">Stage 3 — scene prompts</a></li>
+<li><a href="#post">Edit, post and budget</a></li>
+<li><a href="#magi">MAGI-2 option</a></li>
+<li><a href="#gaps">What the sources did not contain</a></li>
+</ol></nav>
+
+<h2 id="story">1. Story and beat map</h2>
+<p><b>Logline.</b> Theo, 15, gets to the airport for his grandmother's 80th birthday and finds that his passport is at home across town. A taxi chase, a fall from the sky into a circus wedding, a rooftop chase by a troupe of acrobats, a ride on a giant octopus parade balloon and a parachute rescue get him home and back. At check-in, the agent asks for his parrot's passport.</p>
+<p>The structure, the gags and the shot plans stay. Only the cast, the props that identify them, and the dialogue change. This keeps every hard-won fix from the source prompts (tyre lock, weapon lock, scale lock, blow-off lock) valid. One lock is new: the ORIENTATION LOCK for the balloon. The source reports that its balloon kept flipping front and back but gives no fix, so this lock is untested.</p>
+<table>
+<tr><th>#</th><th>Passport Rush beat</th><th>Last Call beat</th><th>Previs?</th></tr>
+<tr><td>1</td><td>Girl walks to check-in on a video call with her little brother; gift box in backpack; cat in carrier on suitcase</td><td>Theo walks to check-in on a video call with Grandma Ines; Captain Okto plush box in backpack; parrot Pistachio in a cage on the suitcase</td><td>No</td></tr>
+<tr><td>2</td><td>"Your passport, please" — confident search, worry, realization, scream</td><td>Same beats; the queue watches</td><td>No</td></tr>
+<tr><td>3</td><td>Taxi brakes; thin cop Flaco launches off the hood onto fat cop Gordo's motorcycle</td><td>Taxi brakes; tall warden Longo launches off the hood and lands backward in short warden Tondo's sidecar</td><td>Optional (the source brake prompt used images only; the earlier taxi chase was previs'd)</td></tr>
+<tr><td>4</td><td>Girl thrown over the city; window resident; street view</td><td>Theo thrown over the city; a resident watering a plant; street view</td><td>No</td></tr>
+<tr><td>5</td><td>Rooftop chase by red ninjas plus black groom and white bride</td><td>Rooftop chase by red acrobats plus black-suited groom and white-suited bride</td><td>Yes</td></tr>
+<tr><td>6</td><td>Parade establishing shot; girl on Muchacho balloon's head; ninjas in construction site</td><td>Same; Theo on Captain Okto's hat; acrobats in the construction site</td><td>Yes</td></tr>
+<tr><td>7</td><td>Couple lands; red ninjas land; one stabs the butt; disappointment; blow-off</td><td>Couple lands; red acrobats land; the sword swallower stabs the mantle tip; disappointment; blow-off</td><td>Yes (2 layouts)</td></tr>
+<tr><td>8</td><td>Muchacho jets through the city, crew on his head</td><td>Captain Okto jets through the city, crew on his hat</td><td>Yes (pink block)</td></tr>
+<tr><td>9</td><td>Second wedding; priest's robes and book blown off</td><td>Vow renewal; the registrar's robe, chain and ledger blown off</td><td>No (video ref)</td></tr>
+<tr><td>10</td><td>Free fall; couple catch her hands; heart-shaped parachutes</td><td>Same; canopies are big-top striped and form one heart</td><td>No</td></tr>
+<tr><td>11</td><td>Back home; passport on the table; exhale; cheer</td><td>Same</td><td>No</td></tr>
+<tr><td>12</td><td>"Now your cat's passport, please" — her pupils slide; cat's eyes snap open</td><td>"Now your parrot's passport, please" — his pupils slide; parrot's eyes snap open, crest springs up</td><td>No</td></tr>
+</table>
+
+<h2 id="cast">2. Cast map</h2>
+<p>Each new character fills one slot of the source. The stand-in color is the color of that character's simple shape in every Blender previs. The source learned this rule the hard way: the bride and groom did not appear consistently until their stand-ins were white and black, the colors of their outfits.</p>
+<table>
+<tr><th>Slot</th><th>Passport Rush</th><th>Last Call</th><th>Previs color</th><th>Reference type</th></tr>
+<tr><td>Hero</td><td>Teen girl, copper hair, blue hoodie, white headphones</td><td><b>Theo</b>, 15, boy: tall and skinny, black curly hair, round tortoiseshell glasses, oversized mustard-yellow raincoat with a green star patch, red bandana at the neck, olive cargo shorts, yellow-white striped socks, green high-tops</td><td><span class="sw" style="background:#facc15"></span>yellow</td><td>Image sheet + video character sheet + windswept frame</td></tr>
+<tr><td>Family on the phone</td><td>Little brother, red curls, Muchacho tee</td><td><b>Grandma Ines</b>, 80: small, round, silver-lilac bob, big red glasses, apron with a Captain Okto print</td><td>—</td><td>Image (phone screen only)</td></tr>
+<tr><td>Pet</td><td>Black cat in a light-blue carrier</td><td><b>Pistachio</b>, a green parrot with a yellow crest, in a domed brass travel cage</td><td>—</td><td>Image</td></tr>
+<tr><td>Gift</td><td>Muchacho toy in a box, magenta ribbon</td><td>Captain Okto plush in a window box, teal ribbon</td><td>—</td><td>Image</td></tr>
+<tr><td>Check-in agent</td><td>Tired female agent, curly bun, navy vest</td><td>Tall older male agent, silver moustache, half-moon glasses, navy vest, very polite</td><td>—</td><td>Image</td></tr>
+<tr><td>Pursuer pair 1</td><td>Gordo (stocky) and Flaco (thin), motorcycle cops with beacon helmets</td><td><b>Tondo</b> (short and round, rides the sidecar motorcycle) and <b>Longo</b> (very tall and thin, rides on the taxi hood), city traffic wardens, mint-green uniforms, white helmets with a yellow beacon</td><td>Tondo dark green, Longo light green</td><td>Image each + Longo pose key</td></tr>
+<tr><td>Taxi + driver</td><td>Roofless cream taxi, old man in flat cap</td><td>Roofless orange taxi, plate "404"; <b>Dolores</b>, old woman, silk headscarf over curlers, cat-eye sunglasses, chewing gum, calm and cocky</td><td>—</td><td>Image</td></tr>
+<tr><td>Wedding clan</td><td>Ninja groom (black, white bow), bride (white, veil, katana), red ninjas</td><td><b>The Volanti troupe</b>: groom in a black acrobat suit with a white bow tie and black domino mask; bride in a white sequined acrobat suit, short tulle skirt, star-dotted veil, white domino mask, always holding a white juggling club; nine identical red-and-gold striped acrobats with red domino masks and juggling clubs</td><td>groom black, bride white, crowd red</td><td>Image each (one red acrobat for the whole crowd)</td></tr>
+<tr><td>The one who punctures</td><td>A red ninja with a katana</td><td>A red acrobat who is the troupe's sword swallower, with a long thin sabre</td><td>purple</td><td>Red acrobat image + sabre image</td></tr>
+<tr><td>Hero balloon</td><td>Muchacho, luchador</td><td><b>Captain Okto</b>: coral-pink octopus, navy captain's hat with a gold anchor, big friendly eyes, white sailor collar, eight striped tentacles</td><td>pink</td><td>Front + back views + scale sheet</td></tr>
+<tr><td>Pet balloon</td><td>Yukki the dog (director's pet)</td><td><b>Noodle</b>, a dachshund balloon with a red collar lettered "NOODLE" (base it on a photo of your own dog)</td><td>purple sphere → use a brown sphere</td><td>Image</td></tr>
+<tr><td>Other balloons</td><td>Cat, robot</td><td>Snail, rocket</td><td>other cubes</td><td>Image</td></tr>
+<tr><td>Officiant gag</td><td>Priest; robes blown off; tattoos, heart boxers</td><td>Town-hall registrar: stout, burgundy robe, gold chain of office, big ledger; underneath a striped vintage one-piece swimsuit and anchor tattoos</td><td>—</td><td>Before-and-after video</td></tr>
+<tr><td>Second couple</td><td>Short ginger groom, tall bride</td><td>Elderly couple renewing vows: tiny white-haired bride in a lilac suit, tall bald groom in a cream linen suit</td><td>—</td><td>Image</td></tr>
+</table>
+
+<h2 id="workflow">3. Workflow and lessons</h2>
+<p>The order of work and each lesson below come from the source article and video. Follow them in this order.</p>
+<ol>
+<li><b>Board the film first.</b> The film has little dialogue, so plan action and gags in storyboards, not in script words. Mark each shot as "straight to generation" or "previs first".</li>
+<li><b>Set up Higgsfield.</b> In Cinema Studio, make a project, one folder per scene, and an asset subfolder inside each.</li>
+<li><b>Build the assets before the scenes (asset-first).</b> "The quality of the image inputs dictates the quality of the overall film." Name one person the asset manager. That person keeps the asset list current and flags any input that is unclear or off-style.</li>
+<li><b>Write every prompt with Claude.</b> Attach the reference image to Claude, describe what you need, ask for a SOUL, Seedream or Seedance prompt. Paste it into Higgsfield.</li>
+<li><b>Generate characters in batches of four in SOUL 2.0.</b> Pick one. Fix small details with short Seedream 5.0 Pro edits ("Make him a redhead", "Add a white bow"). Then paint over by hand to bring back texture.</li>
+<li><b>When an image edit drifts, use a video model.</b> Seedream 5.0 Pro over-rendered the girl and raised her cranial crest. Nano Banana 2 flattened her. A Seedance 2.5 wind test on the original sheet kept her face; a frame from it became her later reference. Use the same method for Theo's windswept state and for the registrar's before-and-after state.</li>
+<li><b>Make a video character sheet</b> for the hero: 12 s, square frame, a spoken greeting, then a 360° orbit. It carries face, voice and mannerisms into later shots.</li>
+<li><b>Put background people on one group sheet,</b> arranged like a group photo, luggage in front. One sheet per crowd; one red acrobat for the whole troupe.</li>
+<li><b>Use Blender previs</b> when the shot needs an exact camera move, or exact order and placement, or when you expect 15 or more generation attempts. Keep stand-ins as simple shapes in the character colors. A detailed Muchacho model in the previs made Seedance copy the city image angle instead; a plain pink block worked.</li>
+<li><b>Give each reference one job</b> and say it in the prompt: identity, current condition, props, environment, previs (camera, path, timing), composition frame, placement drawing. <code>@Image 1</code> is local to each prompt. Attach the references in Higgsfield in the exact order the prompt names them.</li>
+<li><b>Do not attach storyboard panels as references.</b> In Scene 1, Seedance drew the storyboard sketch where the toy should be. Describe camera and framing in words, or attach frames from earlier generations instead.</li>
+<li><b>Cut shots when direction breaks.</b> In Scene 3, three shots made Flaco look like he flew the wrong way. Two shots (brake and launch in one, then the landing) fixed it.</li>
+<li><b>Generate batches and select shots in the edit.</b> Take the best shot from each generation. Scenes 2, 4, 7 and 11 used shots from two or three generations. Scene 12 used one take plus a background video edit.</li>
+<li><b>Draft cheap, then finish.</b> From the motion graphics guide: approve camera angles as 480p drafts, then regenerate only approved takes at full quality. Ask for the credit cost before each batch.</li>
+</ol>
+<div class="note">Shared style block for all Last Call prompts: stylized 3D animated-feature characters with thin sketchy outlines and loose pencil strokes; hand-painted watercolor environments; character animation on twos over smooth camera; real time, no slow motion; diegetic sound only, no music (music is added in the edit).</div>
+<h2 id="assets">4. Stage 1 — asset prompts</h2>
+<p>Each card names the source asset it adapts. Prompts for SOUL 2.0 follow the source pattern: one full-length subject, plain white background, soft even light, a soft shadow under the feet, then a one-line summary at the end.</p>
+
+<h3>A1. Theo — base character sheet (SOUL 2.0)</h3>
+<div class="card"><p class="meta"><b>Adapts:</b> the girl's original sheet (its prompt is in the earlier teaser article, not in these sources). <b>Inputs:</b> none. Generate a batch of 4.</p>
+<pre class="p">3D CG animated-feature film character render, volumetric shading, soft matte 3D surfaces, pure white seamless studio background. A stylized 3D character design of a teenage boy, about fifteen, shown on his own, full-length, standing and facing the viewer, nothing else in the frame, no environment. His face is fully visible.
+
+He is tall and skinny with long arms and legs, big feet and a slightly too-long neck, the gangly look of a boy who grew fast this year. Warm light-brown skin with a few freckles across the nose. A big soft mop of tight black curls. Round tortoiseshell glasses a little too big for his face, large expressive dark-brown eyes, thick eyebrows, a friendly lopsided half-smile.
+
+His outfit: an oversized mustard-yellow raincoat, unzipped, sleeves pushed up, with a small embroidered green star patch on the chest of the raincoat; a plain white tee under it; a red bandana knotted loosely around his neck; olive-green cargo shorts to the knee; yellow-and-white striped crew socks pulled up; chunky green high-top sneakers with white laces. Hands in the raincoat pockets.
+
+Rendered as a 3D CG model, not a drawing and not on paper. Over the 3D render, a light layer of loose blue and red-orange pencil strokes drawn over the forms, beside the edges and across them, never closing into a contour. Lit softly and evenly, with a faint soft shadow directly beneath his feet — the background stays pure white.
+
+one gangly teenage boy in a mustard-yellow raincoat, round glasses, black curls, full-length front view, 3D CG render, face fully visible, pure white background, nothing else in the frame</pre>
+<p class="meta"><b>Result (2026-12-01):</b> the first wording ("Soft matte stylized 3D rendering with thin sketchy outlines…") gave 2D marker drawings on paper in SOUL 2.0. This wording gave 3D. Chosen Theo: <code>assets/A1/A1b_v2.png</code> (job <code>55dacf57-81d6-4daa-a499-bd26ae40c0bb</code>). Use the same 3D style line in every SOUL 2.0 cast prompt. <b>Update (2026-12-01):</b> the pencil-stroke sentence is removed from all other SOUL 2.0 prompts. In a split test (A8 + A15 rerun) it pulled SOUL toward drawings and paper cut-outs. The stroke look stays in the video prompts (A3).</p></div>
+
+<h3>A2. Theo — windswept reference (Seedance 2.5, take one frame)</h3>
+<div class="card"><p class="meta"><b>Adapts:</b> "The Girl — A Windswept Reference". <b>Inputs:</b> @Image 1 = A1. Pick a frame from the settled end that keeps his face and proportions. Use it in Scenes 11 and 12.</p>
+<pre class="p">SCENE CONTEXT
+One continuous shot. A neat teenage boy stands alone in a seamless white studio void, perfectly still. A single hard gust of wind sweeps through from screen-left, ruffles his hair and clothes, and dies away — he ends the shot dishevelled, having never moved himself.
+
+ACTIVE REFERENCES
+@Image 1 — the boy: identity, proportions, rendering and outfit match the reference 100% — black curls, round tortoiseshell glasses, oversized mustard-yellow raincoat with the green star patch, red bandana, white tee, olive cargo shorts, striped socks, green high-tops, hands in the raincoat pockets. His look at frame one is exactly @Image 1.
+
+LOCATION MAP
+A pure white seamless studio void in every direction, soft even light, a faint soft shadow under his feet. No props, no horizon, nothing else in the space.
+
+FIRST FRAME AND SPATIAL BLOCKING
+First frame: the boy from @Image 1 already stands full-length just left of center (x ~45%), facing the camera, hands in his pockets, hair neat, calm expression. Full figure visible head to sneakers.
+
+OPTICS
+63° diagonal field of view, natural rectilinear character, camera far enough to hold his full figure with air above and below. Lens locked for the whole shot.
+
+CAMERA
+Eye-level, frontal, completely locked off on a tripod. No pans, no push-in, no handheld drift, no cuts.
+
+ACTION TIMING
+Beat 1 — stillness: he stands exactly as in @Image 1; only one curl on top of his head twitches first, a small warning.
+Beat 2 — the gust arrives from screen-left and builds hard. HE DOES NOT MOVE: his pose, his stance, his hands in the pockets, his head and his calm expression stay completely fixed, like a statue. Only his hair and clothing react — the curls blast sideways to screen-right into a tall lopsided shape, the raincoat flaps and balloons, the hood fills with air, the bandana whips, the cargo-pocket flaps lift, one sock is pushed slipping down.
+Beat 3 — the gust dies at once. Hair and cloth fall back with soft overshoot and settle into a new dishevelled state: curls piled to one side and over one lens of his glasses, glasses knocked slightly crooked, the raincoat slipped half off one shoulder, the bandana twisted round to the side, one sock slumped at the ankle. He has not shifted a centimetre — same pose, same expression under the mess.
+Hold on this final state.
+
+PHYSICS
+His body is rigid and motionless the entire shot — zero weight shift, zero steps, zero blinks, zero head movement. All motion belongs to hair and fabric only: hair leads and lags the gust with visible delay, cloth ripples travel through the raincoat, the bandana whips with follow-through, and everything settles with soft overshoot — nothing snaps instantly into place.
+
+LIGHTING
+Soft even studio light from above, unchanged; the faint shadow under his feet stays constant.
+
+AUDIO
+Diegetic only: the gust rising from silence to a strong rush and dying away, raincoat flutter, bandana snapping. No dialogue. No music.
+
+STYLE
+Everything renders exactly like @Image 1 — same surfaces, same colour, same white void. Style comes from the reference, not from words.
+
+QUALITY
+Sharp readable face throughout, natural cinematic motion blur only on hair and cloth at the gust peak, stable temporal cadence, no ghosting, no duplicated limbs, no flicker of the white background.
+
+POSITIVE CONSTRAINTS
+Exactly one character: the boy from @Image 1. The background stays pure seamless white for the entire shot. His body, pose, hands, head and expression remain completely motionless from first frame to last — only hair, raincoat, bandana and socks move in the wind. The shot ends on his dishevelled state.</pre></div>
+
+<h3>A3. Theo — video character sheet (Seedance 2.5, 12 s, square)</h3>
+<div class="card"><p class="meta"><b>Adapts:</b> "The Girl — A Video Character Sheet". <b>Inputs:</b> @Image 1 = A1. Personality to tell Claude: friendly, a little awkward, a voice that is still breaking. Check that the orbit goes all the way round and that face and clothes hold at every angle.</p>
+<pre class="p">Two shots, 12 seconds, square frame. One hard cut at 4 seconds, no other cuts.
+
+SHOT 1, 0-4s. Chest-up, camera static, 47 degrees. He is centred, torso square to camera, eyes off to his right past the lens. His eyes come to the lens. His brows lift and he smiles, pushing his glasses up his nose with one finger. He says: {Oh, hey!} Then, a clear beat after the words are finished, his open hand comes up into the bottom of the frame in a small wave, and stays. The hand is late on purpose.
+
+SHOT 2, 4-12s. Full figure head to feet, centred, 29 degrees. He stands on one spot with his feet a little apart, hands in his raincoat pockets.
+
+THE CAMERA. It orbits him exactly once, clockwise, a full 360 degrees, front view to front view, smooth and continuous at a constant speed, held at his chest height. He stays the same size in frame the whole way round and never turns to follow it. The camera keeps travelling at that same steady speed no matter what he is doing.
+
+WHAT HE DOES, tied to where the camera is: While the camera travels from the front round to his side, he rocks over his feet: both heels rise together so he is up on the balls of both shoes, then both heels come down and the toes tip up so he is back on his heels. Forward and back, twice. His feet stay side by side and level with each other for all of this.
+While the camera travels from his side round to his back, he is still, standing flat on both feet. While the camera travels from his back round to his other side, he shifts his weight from one leg to the other and back: the loaded leg goes straight, the free knee bends in and that heel lifts, the hip on the loaded side rides up, the shoulders tilt the opposite way to the hips. Twice, one side then the other.
+While the camera travels the last quarter back round to the front, he settles onto both feet and blinks once.
+
+His hands stay in his pockets the entire shot. His shoes stay in the same two spots on the floor and never slide, and he never steps, walks or travels. His head and his curls follow whatever the body does a beat late.
+
+He stands alone on a seamless near-white backdrop, nothing else in frame, in both shots.
+
+@Image 1 defines his face, hair and costume exactly. Do not use its pose or its background.
+
+He moves in limited animation: each position is held for a few frames, then the next one arrives in a single step, with no in-between frames and no smoothing. The camera, by contrast, moves smoothly and continuously — that contrast is the point. The sketch strokes are drawn again with each new position and hold still while a position holds.
+
+English dialogue, neutral accent, friendly and a little awkward, a teenage voice that cracks slightly on "hey", lips synced to the English words. Quiet room tone, no music, no subtitles.
+
+Soft light from front-left, fixed to the set, so the shaded side travels across him as the camera goes round. Stylized 3D render, matte, with loose blue and red-orange pencil strokes drawn over the forms, beside the edges and across them, never closing into a contour.
+
+The camera completes one full revolution and arrives back at the front view. The heel-and-toe rocking and the leg-to-leg shift stay separate and never happen at the same time. The sketch strokes stay on top of the image at every angle.</pre></div>
+
+<h3>A4. Grandma Ines — base design (SOUL 2.0), then two Seedream edits</h3>
+<div class="card"><p class="meta"><b>Adapts:</b> "The Younger Brother" (base, hair edit, shirt-graphic edit). <b>Inputs:</b> attach A1 to Claude so she reads as family. The base gives dark hair on purpose; Edit 1 makes the family link; Edit 2 needs Image 2 = the Captain Okto design (A11). Check the whole image after Edit 2: in the source, this edit also darkened the shading. She appears only on a phone screen, so that compromise is acceptable.</p>
+<pre class="p">3D CG animated-feature film character render, volumetric shading, soft matte 3D surfaces, pure white seamless studio background. A cheerful grandmother, about eighty, shown on her own, full-length, standing and facing the viewer on a plain clean white background, nothing else in the frame, no environment. Her face is fully visible.
+
+She is small and round with soft short proportions — a big head for her height, rosy round cheeks, small hands and small feet. Warm light-brown skin with soft smile wrinkles. Short dark hair in a neat bob. Big round red-framed glasses that magnify her bright dark-brown eyes, a wide delighted grin, two dimples.
+
+Her outfit: a soft cream knitted cardigan over a teal floral dress to mid-calf, a plain cotton kitchen apron tied over it with one small square printed patch on the chest, comfortable white sneakers, a thin gold chain with her reading glasses hanging on it. Both hands clasped happily in front of her.
+
+Rendered as a 3D CG model, not a drawing and not on paper. Brighter and more playful colours. Lit softly and evenly, with a faint soft shadow directly beneath her feet — the background stays pure white.
+
+one small cheerful grandmother with red round glasses and a kitchen apron, full-length front view, 3D CG render, face fully visible, pure white background, nothing else in the frame</pre>
+<pre class="p">Make her hair silver-lilac.</pre>
+<pre class="p">Use Image 1 as the base. Replace the small apron patch with a printed illustration of Captain Okto from Image 2, a little larger, centred on the apron's chest. Make it follow the fabric's folds and shading. Preserve the grandmother's appearance, clothes, pose and the original rendering.</pre></div>
+
+<h3>A5. Airport passengers — one group sheet (SOUL 2.0)</h3>
+<div class="card"><p class="meta"><b>Adapts:</b> "The Airport Passengers". The first source result put everyone in one long row; asking for a group-photo cluster with luggage in front fixed it.</p>
+<pre class="p">3D CG animated-feature film character render, volumetric shading, soft matte 3D surfaces, pure white seamless studio background. A character design group shot of TWENTY different airport passengers standing together in one TIGHT CLUSTER like a group photo, on a plain clean white background, nothing else in the frame. The staging: taller adults stand in the back row shoulder to shoulder, more adults fill the middle, and the children stand at the front; everyone is packed close together, bodies slightly overlapping naturally, heights staggering up and down across the group. Their colourful luggage — wheeled suitcases, duffel bags, a guitar case, a pet-free empty dog crate, small cases — is placed on the ground in FRONT of the group at their feet. Most look calmly toward the viewer, a few glance aside, check phones or hold boarding passes.
+
+The twenty passengers, each distinct in body shape, age and ethnicity — a mix of heavy, thin, tall, short, young and old: a tall lean Nordic cyclist in lycra holding a bike helmet; a stout elderly South Asian grandfather in a cardigan with a cane; a tiny Black girl about six in a ladybird raincoat holding her father's hand; her tall father in a denim shirt with a baby carrier; a broad Polynesian man in a floral shirt with a ukulele case; a slim East Asian businesswoman in a grey suit on a phone; a plump red-haired Irish nun in a travel habit; a lanky teenage Latino boy with a skateboard and a huge backpack; a heavyset Turkish uncle with a box of sweets; a thin elderly Japanese woman in a sun hat; a curvy Brazilian dancer in a tracksuit with a duffel; a bearded Sikh pilot in uniform with a turban and a wheeled flight bag; a tired European mother with twins in a double stroller at the group's edge; a stocky Mexican grandmother with a pillow under her arm; a skinny student with a portfolio tube; a big Australian surfer with a board bag; a tall Ethiopian runner in a team jacket; a petite Filipino nurse in scrubs and a cardigan; a round Korean boy about ten with a gaming console at the front; a tall thin elderly Black gentleman in a camel coat and trilby.
+
+Rendered as a 3D CG model, not a drawing and not on paper. Lit softly and evenly, with soft shadows pooling beneath the group — the background stays pure white.
+
+twenty distinct airport passengers standing in one tight group-photo cluster, tall adults at the back, children and colourful luggage at the front, varied body types, ages and ethnicities, 3D CG render, pure white background, nothing else in the frame</pre></div>
+
+<h3>A6. Tondo and Longo — the traffic wardens (SOUL 2.0, one prompt each)</h3>
+<div class="card"><p class="meta"><b>Adapts:</b> "Gordo" and "Flaco". Contrasting silhouettes keep them apart in the chase. The uniform is fictional and belongs to no real force. Add hand-painted strokes after generation. For Scene 3, also save one frame of Longo standing on the taxi hood from an early take as a pose key (the source did this for Flaco).</p>
+<pre class="p">3D CG animated-feature film character render, volumetric shading, soft matte 3D surfaces, pure white seamless studio background. A middle-aged traffic warden standing full-length, facing the viewer, with his vintage sidecar motorcycle parked beside him, on a plain clean white background, nothing else in the frame, no environment.
+
+The warden: a SHORT, very ROUND man, as wide as he is tall, with a stern little face, a thick black moustache and dark aviator sunglasses. On his head a white rounded pith-style helmet with a black chin strap; mounted on TOP of the helmet is a small yellow rotating beacon light. He wears a fictional mint-green city warden uniform: a short mint-green tunic with brass buttons straining over his belly, a yellow lanyard looped to a whistle in the breast pocket, a round brass city badge, white gloves, mint-green shorts to the knee, white knee socks and polished black shoes. A white belt carries a fat ticket book in a holster. He stands with both hands on his hips.
+
+The motorcycle beside him: a vintage mint-and-cream motorcycle with a round cream sidecar, chrome trim, round headlamp, a small yellow beacon on a short mast at the back of the sidecar, the sidecar seat EMPTY.
+
+Rendered as a 3D CG model, not a drawing and not on paper. Lit softly and evenly, with a faint soft shadow beneath the warden and the motorcycle — the background stays pure white.
+
+one short round traffic warden with a yellow beacon on his white helmet, a vintage sidecar motorcycle beside him, full-length front view, 3D CG render, pure white background, nothing else in the frame</pre>
+<pre class="p">3D CG animated-feature film character render, volumetric shading, soft matte 3D surfaces, pure white seamless studio background. A young traffic warden standing full-length, facing the viewer, on a plain clean white background, nothing else in the frame, no environment.
+
+The warden: a VERY TALL, VERY THIN young man, all long neck, long arms and long legs, with a serious face, clearly visible big eyes, NO glasses, and a tiny chin-strap microphone. On his head a white rounded pith-style helmet with a black chin strap; mounted on TOP of the helmet is a small yellow rotating beacon light. He wears the same fictional mint-green city warden uniform: a mint-green tunic with brass buttons, a yellow lanyard to a whistle, a round brass city badge, white gloves, mint-green shorts to the knee showing long bony knees, white knee socks and polished black shoes. A white belt with a ticket-book holster. He holds an open parking-ticket pad in one hand and a pen in the other.
+
+Rendered as a 3D CG model, not a drawing and not on paper. Lit softly and evenly, with a faint soft shadow beneath him — the background stays pure white.
+
+one very tall thin traffic warden with a yellow beacon on his white helmet, holding a ticket pad, full-length front view, 3D CG render, pure white background, nothing else in the frame</pre></div>
+
+<h3>A7. Dolores and the roofless taxi (SOUL 2.0)</h3>
+<div class="card"><p class="meta"><b>Adapts:</b> the driver and taxi (their prompts are in the earlier teaser article, not in these sources). Ask for the car with its roof already torn off so later prompts can lock "no glass anywhere".</p>
+<pre class="p">3D CG animated-feature film character render, volumetric shading, soft matte 3D surfaces, pure white seamless studio background. An elderly woman taxi driver sitting at the wheel of her roofless taxi, seen from the front three-quarter angle, on a plain clean white background, nothing else in the frame, no environment.
+
+The driver: a small wiry woman about seventy-five, a silk leopard-print headscarf tied over pink hair curlers, white cat-eye sunglasses, bright red lipstick, chewing gum with a small pink bubble, a mint cardigan with the sleeves pushed up, both hands on the wheel, chin up, calm and cocky.
+
+The taxi: a boxy vintage orange city taxi whose whole roof has been torn off, leaving only short jagged curled pillar stubs; NO glass anywhere and no broken glass; two separate front bucket seats each with its own headrest and a bench back seat; black fully-inflated round tyres with silver hubs; a white "T" logo on the door; licence plate "404".
+
+Rendered as a 3D CG model, not a drawing and not on paper. Lit softly and evenly, with a faint soft shadow beneath the car — the background stays pure white.
+
+one roofless orange taxi with an elderly woman driver in a leopard headscarf and cat-eye sunglasses, three-quarter front view, 3D CG render, pure white background, nothing else in the frame</pre></div>
+
+<h3>A8. The Volanti troupe — groom, bride, red acrobat (SOUL 2.0 + Seedream edits)</h3>
+<div class="card"><p class="meta"><b>Adapts:</b> the ninja groom ("Add a white bow"), the bride and the red ninja (their prompts are in the project library, not in these sources). Generate the groom first without the bow tie, then add it with one short edit, as the source did.</p>
+<pre class="p">3D CG animated-feature film character render, volumetric shading, soft matte 3D surfaces, pure white seamless studio background. A circus acrobat groom standing full-length, facing the viewer, in a confident ready stance, on a plain clean white background, nothing else in the frame, no environment. A lean muscular man about thirty, warm tan skin, large expressive brown eyes under thick black brows, slicked-back black hair. He wears a fitted all-BLACK acrobat bodysuit with long sleeves and a high collar, a black satin sash at the waist, black wrist wraps, a plain solid-black cloth eye mask over his eyes only (one smooth band with two eye holes, no dots, no pattern), nose, mouth and chin uncovered, black soft acrobat slippers. He holds one black juggling club by its neck: a bowling-pin shape with a bulbous body, a slim neck and a round knob at the end. Rendered as a 3D CG model, not a drawing and not on paper. Not a paper cut-out, no white sticker border. Lit softly and evenly, a faint soft shadow beneath his feet — the background stays pure white.
+
+one black-clad circus acrobat groom with a plain black eye mask and a juggling club, full-length front view, 3D CG render, pure white background, nothing else in the frame</pre>
+<pre class="p">Add a large white bow tie at his collar.</pre>
+<pre class="p">3D CG animated-feature film character render, volumetric shading, soft matte 3D surfaces, pure white seamless studio background. A circus acrobat bride standing full-length, facing the viewer, graceful and poised, on a plain clean white background, nothing else in the frame, no environment. A slender woman about twenty-eight, large expressive dark-brown eyes, dark brows, dark hair in a high bun. She wears an all-WHITE sequined long-sleeved acrobat bodysuit, a short white tulle skirt, white tights, white soft acrobat slippers, a plain solid-white cloth eye mask over her eyes only (no dots, no pattern), nose, mouth and chin uncovered, and a long sheer white veil pinned to her bun, dotted with tiny silver stars, falling past her shoulders. She ALWAYS holds a white juggling club in one hand (a bowling-pin shape with a bulbous body, a slim neck and a round knob at the end); in the other a small bouquet of white flowers. Rendered as a 3D CG model, not a drawing and not on paper. Not a paper cut-out, no white sticker border. Lit softly and evenly, a faint soft shadow beneath her feet — the background stays pure white.
+
+one white-clad circus acrobat bride with a starry veil, a white juggling club and a bouquet, full-length front view, 3D CG render, pure white background, nothing else in the frame</pre>
+<pre class="p">3D CG animated-feature film character render, volumetric shading, soft matte 3D surfaces, pure white seamless studio background. A circus acrobat standing full-length, facing the viewer, in a crouched ready stance, on a plain clean white background, nothing else in the frame, no environment. A compact athletic man. He wears a fitted RED-AND-GOLD vertically striped acrobat bodysuit, a plain solid-red cloth eye mask over his eyes only (no dots, no pattern, no hood), face below the eyes uncovered, a gold sash, a black bow tie, red wrist wraps and red acrobat slippers. Thick black brows over big intense cartoon eyes. He holds a red juggling club in each hand, each club a bowling-pin shape with a bulbous body, a slim neck and a round knob at the end, with a gold band. Rendered as a 3D CG model, not a drawing and not on paper. Not a paper cut-out, no white sticker border. Lit softly and evenly, a faint soft shadow beneath his feet — the background stays pure white.
+
+one red-and-gold striped circus acrobat with a plain red eye mask and two juggling clubs, full-length front view, 3D CG render, pure white background, nothing else in the frame</pre></div>
+
+<h3>A9. Props — juggling club, sabre, gift, cage, suitcase, backpack, passport (SOUL 2.0)</h3>
+<div class="card"><p class="meta"><b>New:</b> the source shows these props but does not print their prompts. One template, one line per prop.</p>
+<pre class="p">TEMPLATE: A single [PROP], shown on its own at three-quarter view, centred, on a plain clean white background, nothing else in the frame. [DETAILS]. Soft matte stylized 3D rendering with thin sketchy outlines, matching the character art. Lit softly and evenly with a faint soft shadow beneath it — the background stays pure white.
+
+JUGGLING CLUB: a red juggling club — a bulbous red body with a gold band, a slim white neck and a round white knob, worn paint and small dents.
+SABRE: a sword swallower's sabre — a very long, very thin straight polished steel blade, a gold basket hilt with a red tassel, scratches along the blade.
+GIFT: a window gift box about 40 cm tall with a clear plastic window showing a coral-pink plush octopus in a navy captain's hat, wrapped in teal ribbon with a big teal bow; the only print is the toy's own packaging art.
+CAGE: a domed brass travel birdcage with a carry ring on top, a small door with a latch, a perch inside, and a green parrot with a yellow crest dozing on the perch, head tucked.
+SUITCASE: a silver hard-shell rolling suitcase with ribbed panels, four wheels and old travel stickers.
+BACKPACK: a large olive-green canvas backpack with brown leather straps, the main compartment half-open.
+PASSPORT: a worn dark-red passport with gold embossed lettering and a gold emblem of a lighthouse over waves on the cover, frayed page edges, a doodled-on corner.</pre></div>
+
+<h3>A10. Check-in agent (SOUL 2.0)</h3>
+<div class="card"><p class="meta"><b>New:</b> the source used an agent image but did not print its prompt.</p>
+<pre class="p">3D CG animated-feature film character render, volumetric shading, soft matte 3D surfaces, pure white seamless studio background. An airline check-in agent standing full-length, facing the viewer, on a plain clean white background, nothing else in the frame, no environment. A tall older man about sixty, long face, a neat silver moustache, thinning silver hair combed neatly, half-moon reading glasses low on his nose, patient tired eyes, a small polite professional smile. He wears a navy airline vest over a crisp light-blue shirt, a navy-and-gold striped tie, a name badge, navy trousers and black shoes. One hand rests on a small stack of boarding passes. Rendered as a 3D CG model, not a drawing and not on paper. Lit softly and evenly, a faint soft shadow beneath his feet — the background stays pure white.
+
+one tall older airline check-in agent with a silver moustache and half-moon glasses, navy vest, full-length front view, 3D CG render, pure white background, nothing else in the frame</pre></div>
+
+<h3>A11. Captain Okto — balloon base, then surface edit (SOUL 2.0 + Seedream)</h3>
+<div class="card"><p class="meta"><b>Adapts:</b> "Muchacho — The Balloon Base" and "Final Surface Edit". First make Captain Okto as a plain character on white (for the plush and the apron print); the versions are meant to differ a little, as Muchacho's did. Then the balloon. Prepare front and back views. Paint the long handling ropes by hand if the model leaves them out (the source had to). <b>Orientation:</b> face and hat FORWARD, the round mantle at the REAR, tentacles trailing back. Write this into every later prompt. The source balloon kept flipping front and back; the source gives no fix, so this rule is new and untested.</p>
+<pre class="p">3D CG animated-feature film render, volumetric shading, soft matte 3D surfaces, pure white seamless studio background. A giant character parade balloon shaped like a friendly cartoon octopus sea captain, enormous — the size of a five-storey building — floating in a HORIZONTAL flying position, belly-down, face forward, seen from below at a steep upward angle so the huge body looms overhead and fills the frame, on a plain clean white background, nothing else in the frame — no box, no packaging, no text, no environment.
+
+The balloon flies horizontally: the big round head and face at the FRONT, looking forward past the viewer with huge friendly eyes and a wide smile; a navy captain's hat with a gold anchor badge and a black visor sits on top of the head at the front; a white sailor collar with a navy stripe rings the neck; the tall bulbous mantle swells up and BACK behind the head; the eight tentacles stream out behind and below, curling at the tips, the undersides lined with pale suckers.
+
+Material and construction: the balloon is sewn from polyurethane-coated ripstop nylon fabric — a light helium-tight material with a soft satin sheen and a faint woven grid texture visible up close. The panels are joined with heat-sealed taped seams, and the seams are CLEARLY VISIBLE: slightly raised, slightly darker lines tracing every panel edge across the whole figure — curving around the eyes, fanning over the mantle, ringing the hat and each tentacle — each seam puckering the surface a little. Soft wrinkles gather where the tentacles meet the body and around the collar. The tightest swollen surfaces catch a glossy highlight; the underside sits in flatter bounced light. From reinforced patches on the underside, dozens of thin white tether lines run down out of frame, each tied with a small knot and a metal ring, some taut, some curving slack. The body is coral-pink with paler pink spots; the tentacles are coral with cream suckers.
+
+Rendered as a 3D CG model, not a drawing and not on paper. Lit softly and evenly, with a faint soft shadow far below on the ground — the background stays pure white.
+
+one giant parade balloon of a cartoon octopus sea captain flying horizontally, belly-down, face and captain's hat forward, mantle and tentacles trailing behind, seen from below, coated nylon with clearly visible heat-sealed seams, white tether ropes with knots and rings, 3D CG render, pure white background, nothing else in the frame</pre>
+<pre class="p">Edit @Image 1. REMOVE any round patches, discs or stray stitched shapes on the top of the mantle — erase them completely, and rebuild that area as smooth continuous coral-pink balloon fabric: the same nylon panels, with the existing curved seams and soft wrinkles continuing naturally across the mantle, matching the surrounding texture, sheen and lighting.
+
+Change NOTHING else: keep the exact same character, pose and camera — the octopus captain balloon flying horizontally belly-down, face forward, navy captain's hat with gold anchor, white sailor collar, coral-pink body with pale spots, coral tentacles with cream suckers trailing behind, all seams, wrinkles, folds and tethers, the same soft studio light, the same pale background and ground shadow.
+
+remove only the patches on the mantle, seamless coral-pink fabric in their place, everything else identical to @Image 1</pre></div>
+
+<h3>A12. Noodle — the dog balloon, plus snail and rocket balloons</h3>
+<div class="card"><p class="meta"><b>Adapts:</b> "Yukki — The Balloon's Collar". The source based Yukki on the director's own dog: Claude wrote a Seedream prompt from her photos. Do the same with a photo of a real dachshund you own or have rights to, then add the collar.</p>
+<pre class="p">Edit @Image 1. ADD a dog collar around the balloon dog's neck: a wide flat red collar band circling the neck where the head meets the chest, made of the same polyurethane-coated nylon as the balloon — slightly inflated, with its own heat-sealed seam lines along both edges and a small stitched buckle detail at the side. On the front of the collar, large clear white capital letters read "NOODLE" — printed flat on the red band, evenly spaced, facing the camera, clean and legible. A small gold metal ring hangs from the collar under the chin.
+
+Change NOTHING else: keep the exact same balloon dog, pose and camera — the long-bodied dachshund flying belly-down with long floppy ears, happy closed eyes, tongue out, short legs, glossy tan-and-brown body, all seams, wrinkles, thin tether lines, the same soft studio light, the same pale background and ground shadow.
+
+add only a red collar with white lettering "NOODLE", everything else identical to @Image 1</pre>
+<pre class="p">SNAIL / ROCKET (use the A11 balloon prompt pattern): a giant parade balloon of a smiling green snail with a swirled yellow-and-orange shell and stalk eyes / a giant parade balloon of a retro red-and-white rocket with round portholes, fins and a smiling face; same coated-nylon construction, visible seams, white tethers, white background.</pre></div>
+
+<h3>A13. The registrar — before-and-after video reference (Seedance 2.5, 3:4, 9 s)</h3>
+<div class="card"><p class="meta"><b>Adapts:</b> "The Priest — Before-and-After". First make his dressed image in SOUL 2.0 (a stout older town-hall registrar: round face, rectangular glasses, grey side hair, burgundy robe, gold chain of office, a big green leather ledger). Then run this wind test on it. The source printed only the end of this prompt; the opening sections below follow the girl's wind test, which the source says this test copied. In the source, an early wedding take used a still image of the priest and lost his tattoos; this wind-test video was the fix (see Scene 9 for the blush issue).</p>
+<pre class="p">SCENE CONTEXT
+One continuous shot, vertical 3:4, 9 seconds. A stout town-hall registrar stands alone in a seamless white studio void, perfectly still, smiling, holding his open ledger in both hands. A single hard gust of wind sweeps through from screen-left and strips away his robe, his chain of office and his ledger, which fly out of frame to screen-right. He ends the shot in what he wore underneath, having never moved himself.
+
+ACTIVE REFERENCES
+@Image 1 — the registrar: identity, face, glasses, grey hair, body proportions and smile match the reference 100%. His dressed look at frame one is exactly @Image 1.
+
+LOCATION MAP
+A pure white seamless studio void, soft even light, a faint soft shadow under his feet. Full body in frame head to shoes for the whole shot.
+
+CAMERA
+Eye-level, frontal, locked off. No pans, no push-in, no cuts. Lens locked.
+
+ACTION TIMING
+Beat 1 — stillness: he stands exactly as in @Image 1, smiling, ledger open in both hands.
+Beat 2 — the gust builds hard from screen-left. HE DOES NOT MOVE: pose, hands, head and smile stay fixed like a statue. The burgundy robe balloons, tears loose and flies out of frame to the right; the gold chain of office lifts off over his head and follows; the ledger is pulled from his hands and flutters away to the right. His hands stay exactly where they were, holding empty air.
+Beat 3 — the gust dies. He now wears ONLY a vintage one-piece swimsuit with bold navy-and-white horizontal stripes, ending at mid-thigh, over a hairy chest and round belly; old-school anchor and swallow tattoos on both forearms and a large anchor-and-heart tattoo on his upper arm; his rectangular glasses and his brown leather sandals stay on. Same pose, same smile.
+Hold on this final state.
+
+PHYSICS
+His body is rigid and motionless the entire shot. Only cloth, chain and ledger move, with visible lag and follow-through, and they leave frame to the right. Nothing lands on the floor.
+
+LIGHTING
+Soft even studio light from above, unchanged.
+
+AUDIO
+Diegetic only: the gust rising and dying, cloth tearing away, the chain jingling, ledger pages fluttering. No dialogue. No music.
+
+STYLE
+Everything renders exactly like @Image 1 — same surfaces, same colour, same white void. Style comes from the reference, not from words.
+
+QUALITY
+Sharp readable face throughout, all tattoos clearly readable in the final hold, natural cinematic motion blur only on flying cloth at the gust peak, stable temporal cadence, no ghosting, no duplicated limbs, no flicker of the white background. His skin colour never changes.
+
+POSITIVE CONSTRAINTS
+Exactly one character: the registrar from @Image 1. The background stays pure seamless white for the entire shot. His body, pose, hands, head and smile remain completely motionless from first frame to last — only the robe, chain and ledger move, tear away and exit screen-right. The shot ends with him in the striped vintage swimsuit, hairy chest and belly, anchor tattoos, his rectangular glasses and brown sandals, in the same pose with the same face, hands holding empty air.</pre></div>
+
+<h3>A14. Locations</h3>
+<div class="card"><p class="meta"><b>Reuse unchanged</b> from the source page: "The Airport — Exterior", "The Airport — Terminal Interior", "The City — A Shared Environment Reference", "The Construction Site — Texture and Light Cleanup" (built from the Blender layout image, then cleaned in Seedream). The serpentine road, street crowd, sky and check-in layouts are project assets in the source; A15 gives new prompts for them. Only Theo's apartment needs a new prompt:</p>
+<pre class="p">A hand-painted watercolor environment illustration of a small cozy apartment entry room, seen from a low position across the room toward the front door. Wide horizontal 16:9 composition.
+
+The front door stands in the midground centre, with a tall frosted-glass sidelight glowing with soft daylight. A teal-painted wooden support column and ceiling beam stand between the camera and the door. A tall potted monstera stands beside the column. Along the right wall, a small yellow-and-white side table on thin legs, empty on top, with a small dish for keys. White shelves with framed family photos, a coat hook with a hanging tote bag and a yellow umbrella, a round mirror, two red stools, a warm honey-coloured wooden floor, pale cream walls.
+
+Keep clear separation between the table close to the camera, the column and plant in the middle, and the door at the back. Soft daylight through the sidelight is the brightest area; the rest of the room sits in gentle warm half-shadow.
+
+Traditional watercolor on lightly textured paper: transparent washes, gently uneven pigment, soft painted edges and selective fine details. Warm cream, honey, teal and soft red. Subtle paper grain, no heavy texture hiding the furniture. No people, no glossy CGI finish, no signature or watermark.</pre></div>
+
+<h3>A15. Remaining scene inputs</h3>
+<div class="card"><p class="meta"><b>New:</b> every other <code>@Image</code> that a scene prompt names. Use SOUL 2.0 unless the line says Seedream. The unicycle in Scene 5 has no reference; the prompt describes it in words.</p>
+<pre class="p">CAPTAIN OKTO, PLAIN CHARACTER (for the plush, the apron print and the balloon brief): 3D CG animated-feature film character render, volumetric shading, soft matte 3D surfaces, pure white seamless studio background. A friendly cartoon octopus sea captain standing upright on his curled tentacles, full-length, facing the viewer, on a plain clean white background, nothing else in the frame. Coral-pink body with paler spots, a big round head, huge friendly eyes, a wide smile, a navy captain's hat with a gold anchor badge and a black visor, a white sailor collar with a navy stripe, eight coral tentacles with cream suckers, all eight visible, one tentacle raised in a salute. Bright playful colours. Rendered as a 3D CG model, not a drawing and not on paper. Not a paper cut-out, no white sticker border. Soft even light, a faint shadow beneath — the background stays pure white.
+
+CAPTAIN OKTO BALLOON, BACK VIEW (Seedream, Image 1 = the A11 balloon): Show the same balloon from behind and above: the coral mantle in the foreground with its seams, the captain's hat and the back of the head beyond it, the tentacles trailing toward the camera. Keep the exact design, material, seams, tethers, light and white background.
+
+SCALE SHEET (Seedream, Image 1 = the A11 balloon): Add three tiny human figures standing on top of the balloon's head behind the captain's hat — each figure about one fortieth of the balloon's length. Change nothing else.
+
+HOLE-AND-AIR STILL, Scene 7 @Image 9 (Seedream, Image 1 = the back view): Add ONE SMALL RAGGED HOLE about a palm wide at the exact top-centre of the mantle tip, with a dark frayed rim and a few short curled flaps, and a THIN, DENSE, TALL WHITE COLUMN of escaping air rising straight up out of it and out of the top of the frame, slightly translucent at its edges. Place the Noodle balloon floating ahead down a sunny glass-walled city street. Keep the balloon round and taut everywhere else.
+
+PARADE ARRANGEMENT, Scene 7 @Image 8: A hand-painted watercolor city boulevard on a sunny day seen from above, Captain Okto and the Noodle dachshund balloon floating in a line down the street, held by people on ropes, a crowd below, glass-and-concrete buildings with trees.
+
+FINISHED PARADE COMPOSITION, Scene 6 @Image 11: A high bird's-eye view looking down a crowded city street during a character-balloon parade: the horizontal octopus captain balloon mid-frame, a snail balloon, a rocket balloon and a long dachshund balloon all floating the same direction, each held by people on the ground with ropes; the street CROWDED with marchers filling road and sidewalks, all looking up; multi-storey buildings of different colours; clear blue sky, bright sun, festive tone. Balloons dominate, people are tiny dots. Painterly watercolor finish.
+
+STREET CROWD: A character design group of twenty diverse everyday people in casual summer clothes, standing in one tight group-photo cluster, all looking UP with joyful anticipation, some pointing, a few holding small flags, pure white background, nothing else in the frame.
+
+ELDERLY COUPLE, Scene 9 @Image 2: An elderly couple renewing their vows, standing together full-length, facing the viewer, on a plain clean white background. The groom is very tall and thin, about eighty, bald with a white moustache, in a cream linen suit with a lilac pocket square and brown shoes. The bride is tiny, about seventy-eight, a short white curly perm, pearl earrings, a lilac skirt suit, low cream heels, a small posy of violets. They hold hands and smile at each other. Soft matte stylized 3D with thin sketchy outlines, soft even light, a faint shadow beneath — the background stays pure white.
+
+REGISTRAR, DRESSED BASE (input for A13): A town-hall registrar standing full-length, facing the viewer, on a plain clean white background. A very stout older man about sixty-five, round face, rectangular glasses, grey hair at the sides and a bald crown, a warm smile. A long burgundy ceremonial robe, a heavy gold chain of office across his shoulders, brown leather sandals. He holds a big green leather ledger OPEN in both hands. Soft matte stylized 3D with thin sketchy outlines, soft even light, a faint shadow beneath — the background stays pure white.
+
+PISTACHIO, Scene 12 @Image 4: A green parrot with a bright yellow crest, amber eyes, a pale beak and a few blue wing feathers, perched and dozing with its head half tucked, on a plain clean white background, nothing else in the frame. Soft matte stylized 3D with thin sketchy outlines.
+
+BOARDING PASS, Scene 12 @Image 5 (A9 template): a paper airline boarding pass with a tear-off stub, a barcode, a small printed plane icon and a gate number "12".
+
+THEO AS PASSENGER, Scene 3 @Image 4 (Seedream, Image 1 = A7 taxi, Image 2 = A1 Theo): Place the boy from Image 2 in the BACK seat of the roofless taxi from Image 1, sitting normally, no seatbelt, both hands gripping the two front-seat headrests, curls blown back. Keep the taxi, the driver and the rendering unchanged.
+
+LONGO POSE KEY, Scene 3 @Image 7 (Seedream, 1:1, Image 1 = A7 taxi, Image 2 = A6 Longo; replaces the source's frame from an early take): Place the tall thin warden from Image 2 standing on the BONNET of the roofless taxi from Image 1, facing the driver: feet planted wide, spine ramrod straight, chin up, one gloved hand thrusting the open parking-ticket pad straight out toward the driver, the other hand holding the pen. Keep his white helmet with the yellow beacon and chin strap, the mint-green uniform, white knee socks and black shoes. Keep the taxi, the driver and the rendering unchanged. Pure white background, 3D CG render, not a drawing and not on paper.
+
+SERPENTINE ROAD, Scene 3 @Image 1: A flat 2D hand-painted watercolour environment plate: a mountain switchback road on a steep forested slope in warm golden-hour light, the road's LEFT side dropping immediately into a long grassy slope down to a valley, a warm hazy city skyline close and large in the valley mist, a few ordinary cars and one truck on the road. No guardrails, kerbs, gantry signs, lamp posts or overpass. Wide 16:9.
+
+SKY, Scene 10 @Image 4: A painterly sky environment plate: a cloud deck far below, soft cloud towers with blue-grey shaded undersides, open mid-blue sky above, sun high and out of frame. No ground, no city, no aircraft. Wide 16:9.
+
+CHECK-IN AREA, two views: A hand-painted watercolor airport check-in hall (1) from above, showing the row of open counters and the queue lanes, and (2) from a low view with queue barriers close to the camera and the counters behind them. Open counters, no glass screens. Same palette as the terminal interior.
+
+FIVE-PERSON CROWD (Scene 12 background pass): crop five passengers from A5, or generate five of them on white with the A5 prompt reduced to five people.</pre></div>
+
+<h2 id="previs">5. Blender previs specs</h2>
+<p>Give each spec to the previs artist. Keep every stand-in a simple shape in its cast color. Tell Seedance in the prompt that the shapes are stand-ins and that the image references control the look.</p>
+<table>
+<tr><th>Scene</th><th>What the previs must show</th><th>Stand-ins</th></tr>
+<tr><td>3 Taxi brake (optional)</td><td>Low camera at the taxi's left rear wheel; brake dive; Longo's forward launch path toward the sidecar; side tracking camera for the landing</td><td>Orange box (taxi), light-green capsule (Longo), dark-green sphere + bike shape (Tondo)</td></tr>
+<tr><td>Construction site</td><td>Crane and building heights and overlaps; render one still as the layout image for SOUL, then clean it in Seedream</td><td>Grey blocks, yellow crane</td></tr>
+<tr><td>5 Rooftop chase</td><td>Building positions and gap widths; camera at Theo's hip height; attacker spawn timing; dodge rhythm; the final three-way convergence; a camera zoom</td><td>Yellow (Theo), red (acrobats), black (groom), white (bride)</td></tr>
+<tr><td>6 Parade</td><td>Static high diagonal camera; street bottom-left to top-right; balloon positions; Theo on the hat; acrobats on the construction building's third level</td><td>Green lying figure (Okto), yellow speck (Theo), brown sphere (Noodle), other cubes, small red + black + white figures</td></tr>
+<tr><td>7 Landing (shots 1–2)</td><td>Wide over the back from in front of the face, push toward the mantle tip; landings in order</td><td>Yellow on top of the head, behind the hat, black + white landing before him, red on the mantle, ONE purple on the mantle tip (the sword swallower)</td></tr>
+<tr><td>7 Blow-off (shot 3)</td><td>A closer, higher static camera on the mantle so all ten stand readable, then all ten launched radially</td><td>Same colors</td></tr>
+<tr><td>8 City flight</td><td>Static overhead camera over several blocks; path enters upper-left, dips behind one building, weaves, exits upper-right; 4 s. Keep the balloon a plain pink cube; give the city flat colors</td><td>Pink cube; plus a separate placement drawing: white = bride left, yellow = Theo centre, black = groom right</td></tr>
+</table>
+<h2 id="scenes">6. Stage 3 — scene prompts</h2>
+<p>For each scene: open a fresh Claude chat, attach the brief, the approved assets and any previs, ask for the prompt, then attach the same references in Higgsfield in the order the prompt names them. The prompts below are ready to paste. Generate a batch and select shots in the edit.</p>
+
+<h3>Scene 1 — The airport video call</h3>
+<div class="card"><p class="meta"><b>Adapts:</b> Scene 1. <b>Inputs:</b> @Image 1 = rear three-quarter composition frame, @Image 2 = phone-detail frame, @Image 3 = frontal character-and-prop frame (all three are screenshots from your first rough generations, as in the source), @Image 4 = Grandma Ines (A4 final), @Video 1 = Theo (A3). <b>Do not</b> attach storyboard panels. The source fixed the gift by putting the toy inside the box and making the box stick out of the backpack by 30 cm.</p>
+<pre class="p">SINGLE CONTINUOUS SHOT — FOLLOWING HIM FROM BEHIND TO THE CHECK-IN COUNTER
+
+REFERENCE ROLES
+
+@Image 1 — Main shot reference: a three-quarter rear view over his right shoulder. His black curls, yellow raincoat and backpack fill the left side of the frame. The gift box sticks out of the backpack by about 30 cm and is partly cropped by the frame. He holds the phone in his right hand, with his grandmother's face visible on the screen. Behind him, the bright airport hall stretches into the distance, with queue barriers and passing travelers. The arched glass wall on the right is filled with bright daylight.
+Use this image as the main guide for the camera position, composition, depth, environment and overall visual treatment.
+
+@Image 2 — Phone detail reference: a hand holding a phone fills the middle of the frame. The screen is sharp. On it, his grandmother sits in a warm kitchen with a single pendant lamp above her and a birthday cake behind her. Everything outside the phone is blurred into pale patches of light.
+Use this image for the phone grip, the warm lighting inside the screen, and the contrast between the sharp screen and the blurred surroundings.
+
+@Image 3 — Character and prop detail reference: a frontal medium view of the boy. His backpack straps, red bandana, round glasses, raised phone in his right hand, gift box extending above his shoulder, and suitcase with the birdcage beside his left hand are clearly visible. The airport arches and passing travelers are softly blurred behind him.
+Use this image for his proportions, facial treatment and prop arrangement.
+
+@Image 4 — Grandma Ines: a small round grandmother about eighty, silver-lilac bob, big round red glasses, a wide grin with dimples, a cream cardigan, an apron with a printed cartoon octopus captain. She appears ONLY on the phone screen. Match the reference exactly.
+
+@Video 1 — Hero: a tall, skinny boy about fifteen, black curly hair, round tortoiseshell glasses, oversized mustard-yellow raincoat with a green star patch, red bandana, white tee, olive cargo shorts, yellow-white striped socks, green high-tops. Match the reference exactly.
+
+Images 2 and 3 are detail references only. They do not introduce separate close-ups or frontal shots. The entire scene follows the camera view established in image 1.
+
+PROP ARRANGEMENT
+Keep the arrangement consistent throughout, following @Image 1 and @Image 3.
+The olive-green backpack is worn on both shoulders. Its main compartment is half-open, with the upper half of the gift box sticking out about 30 cm. The window showing the plush octopus captain and the teal ribbon remain clearly visible. The box bobs gently with his steps.
+He holds the phone in his right hand, with the screen facing him and his grandmother's face visible on it.
+His left hand pulls a silver rolling suitcase. A domed brass birdcage sits on top, strapped in place, its door facing the camera. A green parrot dozes on the perch inside, head tucked.
+Both hands remain occupied. He does not swap hands or free a hand during the walk.
+
+FORMAT
+One continuous shot, filmed in real time. No cuts or transition effects.
+
+CAMERA
+Start approximately half a meter behind his right shoulder, at the height of the top of his head, in a three-quarter rear view. Track smoothly at his walking speed, with a 63-degree diagonal field of view. Match the camera relationship in @Image 1.
+The camera remains behind him as he approaches the counter. It slows and stops with him, then holds steady. It never crosses forward beyond his shoulder line.
+No push-ins, pullbacks, whip pans or moves around to his front.
+
+COMPOSITION
+No centered or symmetrical composition.
+His back and backpack occupy the left half of the frame. The gift box's teal ribbon is the only highly saturated color accent.
+The phone screen in his raised right hand sits near the upper-right rule-of-thirds intersection. It is the brightest, highest-contrast point in the opening composition.
+Leave space on the right for the depth of the hall, the bands of light from the glass wall and passing travelers.
+The queue barriers and counter lines converge into the distance, directing attention toward where he is walking.
+
+ACTION SEQUENCE — ALL WITHIN ONE SHOT
+BEAT 1 — Begin directly on his back as he walks. No empty establishing shot.
+The backpack is large and clear. The gift box bobs with his steps. The suitcase rolls through the lower-left corner of the frame, and the cage on top rocks gently.
+The movement disturbs the parrot. Behind the bars, it opens one annoyed eye, ruffles its feathers, then tucks its head back under its wing.
+Travelers cross his path. He politely moves around them: one small sidestep to the left, then a curved path to the right. He continues the call throughout, keeping both hands occupied.
+On the phone screen, his grandmother holds her own phone too close to her face, then too far away. Her picture tilts and wobbles as she moves. Match the screen's visual treatment and warm kitchen lighting to @Image 2.
+BEAT 2 — During the conversation, he nods as he walks. His shoulders give a small shake as he laughs.
+BEAT 3 — He reaches the check-in counter. A long row of counters stretches ahead. Queue barriers run along both sides of the approach, and strong daylight from the glass wall on the right falls across the floor. He slows down and stops. The suitcase settles beside him on the left. The cage rocks once more, then settles.
+BEAT 4 — He finishes his final line into the raised phone, lowers his arm, puts the phone into his raincoat pocket and takes hold of the suitcase handle again.
+BEAT 5 — The check-in agent looks up at him and holds out a hand. Hold the shot on the boy's back and the counter ahead.
+
+DIALOGUE
+All dialogue is in English. Use these lines exactly, in this order. Do not add or remove anything.
+GRANDMA — delighted, through the phone: "Everybody's already here — you're still coming to my party, yes?"
+BOY: "Of course, Gran, I wouldn't miss it!"
+BOY — as he reaches the counter: "Okay, see you tonight!"
+GRANDMA — through the phone, drawing out the word: "Byeeee, darling!"
+CHECK-IN AGENT: "Your passport, please."
+No other dialogue or narration. No other languages.
+
+PHYSICS AND SECONDARY MOTION
+The suitcase wheels maintain believable contact with the floor. The suitcase follows his pulls with a slight delay and swings wider when he steps around people.
+The cage stays strapped upright on the suitcase. It rocks briefly after each movement. Each disturbance causes a small annoyed reaction from the parrot.
+The gift box bobs within the backpack opening. The ribbon ends flutter, but the box never falls out.
+His curls, raincoat and bandana show follow-through and overlapping action.
+His grip on the phone is believable and one-handed.
+His grandmother's picture inside the screen has small clumsy movements from an older person holding a phone. It must not look smoothly stabilized.
+No floating or teleporting objects.
+
+LIGHTING
+Warm daylight enters diagonally through the arched glass wall on the right, creating bright bands of light. The polished floor provides soft, cool reflected light. The characters and environment share the same lighting. Match its direction to @Image 1.
+Each frame has one dominant brightest area: the glowing phone screen during the first part, then the band of daylight from the glass wall as he reaches the counter.
+Each frame has one deepest dark area: the shadow under the cage.
+The phone screen contains its own small area of warm light, following @Image 2. A single pendant lamp hangs above his grandmother, while the rest of her kitchen falls into warm shadow.
+His expression does not need to be visible from the front, but his silhouette and body language must remain clear. The parrot's eyes must be readable through the bars.
+
+VISUAL TREATMENT
+Use a consistent watercolor environment and hand-painted treatment: paper texture, watercolor washes and fine ink outlines. Characters and props have soft, stylized forms. Match the overall finish, skin treatment and background blur to @Image 1, @Image 2 and @Image 3. Animate the characters on twos while keeping the rendering and camera movement smooth. No photorealistic treatment or hard, glossy 3D surfaces.
+
+CONTINUITY LOCKS
+Only one version of the boy appears in the scene. No duplicates.
+His grandmother exists only on the phone screen. Her voice always sounds like it comes through the phone speaker.
+The parrot remains inside the closed cage. It never flies, squawks or talks, and the cage door never opens.
+The gift box remains partly inside the backpack, sticking out through the opening throughout.
+The cage remains upright on top of the suitcase.
+The phone stays in his right hand and the suitcase in his left. The only time he frees his right hand is when he puts the phone away.
+The camera stays behind him throughout. It never moves around to the front.
+The teal ribbon remains the only highly saturated color accent.
+Keep the composition off-center. Never place the main subject directly in the middle of the frame.
+No readable text anywhere except the existing print on the gift box. No logos, watermarks or interface elements.
+Only sound effects and the specified dialogue. No music.
+
+ANIMATION
+Animate on twos: one character pose held for every two frames.
+Follow all twelve principles of animation: squash and stretch, anticipation, staging, straight-ahead action and pose-to-pose, follow-through and overlapping action, slow in and slow out, arcs, secondary action, timing, exaggeration, solid drawing and appeal.</pre></div>
+
+<h3>Scene 2 — The missing passport</h3>
+<div class="card"><p class="meta"><b>Adapts:</b> Scene 2. <b>Inputs:</b> @Video 1 = Theo (A3); @Image 1–6 = agent (A10), suitcase, cage, airport terminal, backpack, passenger group (A5). The source took the agent's opening from one take and the search plus crowd reaction from another. Its first takes panicked too early and made the "tired" agent look relaxed; the step-by-step order below is the fix.</p>
+<pre class="p">FORMAT
+Painted stylized 3D animation, 14 seconds, 16:9. Five shots with four hard cuts. Real-time movement. Character animation on twos.
+
+REFERENCES
+@Video 1 — the boy's appearance and clothes only. Do not copy its actions or background.
+@Image 1 — the check-in agent's appearance and uniform.
+@Image 2 — the suitcase.
+@Image 3 — the birdcage with the parrot.
+@Image 4 — the airport terminal and check-in area.
+@Image 5 — the backpack.
+@Image 6 — the designs of the passengers in the queue.
+
+SETTING AND CONTINUITY
+The boy stands at the check-in counter, facing the agent. In frontal views, keep the boy on the right, looking screen-left. Place the queue behind him, extending into the left side of the frame.
+The passengers are present from the start. Keep their designs, positions and luggage consistent across cuts.
+The suitcase stays beside the boy, with the cage strapped on top. The parrot stays inside the closed cage. Preserve the boy's design and the airport's warm morning light.
+
+SHOT 1 — THE AGENT, 0–2.5s The agent is tired after a long shift but remains impeccably polite. He sits upright, looks up at the boy over his half-moon glasses, gives a small professional half-smile and extends his LEFT hand, palm up, across the counter. His hand settles and stays there, waiting.
+He says in English: "Your passport, please."
+
+SHOT 2 — CONFIDENCE, 2.5–4s Cut to the boy. He gives a small, easy smile and answers: "Sure-sure, one sec."
+He is still sure the passport is in his backpack. The queue behind him is occupied with its own bags, phones and boarding passes.
+
+SHOT 3 — THE SEARCH, 4–7s Cut wider so his face, hands and backpack are visible. He swings the backpack around, opens it and looks inside, pushing his glasses up. He searches calmly, expecting to find the passport. One nearby traveler glances toward him.
+
+SHOT 4 — WORRY AND REALIZATION, 7–11s Cut slightly wider on the same side of the counter. His hands move faster as he keeps searching inside the backpack, then pats every cargo pocket on his shorts and the raincoat pockets. His smile fades. He tries to remember where he put the passport.
+The people behind him notice one by one. They stay in line and quietly watch.
+Then his hands stop. Hold a small, still moment as he remembers. No panic or large gestures before this realization.
+
+SHOT 5 — THE REACTION, 11–14s Cut to a wide view of the check-in area. Only now does the boy give his big reaction and shout, his voice cracking: "NO, NO, NO!"
+A few nearby passengers flinch or turn toward him. The rest of the airport continues normally. The agent remains at his counter.
+
+ACTING AND AUDIO
+Keep the boy's performance small and contained until the shout. Show the change through his hands, eyes and the pace of his search. No tears, exaggerated trembling or flailing during the search.
+Use the exact English dialogue above. The agent and the boy are the only speaking characters. Airport ambience, bag and fabric sounds, and the final shout. No music, narration or subtitles.
+Keep faces, proportions, costumes, luggage and lighting consistent. No slow motion, speed ramps or additional cuts.</pre></div>
+
+<h3>Scene 3 — The brake and the launch</h3>
+<div class="card"><p class="meta"><b>Adapts:</b> Scene 3 (final two-shot version). <b>Inputs:</b> @Image 1–7 = serpentine road, roofless taxi, Dolores, Theo as passenger, Tondo with the sidecar motorcycle, Longo, Longo's hood-pose key frame. The source first planned three shots; the model lost screen direction, so brake and launch became one shot. Keep every physics lock.</p>
+<pre class="p">STYLIZED 3D ANIMATED-FILM SEQUENCE from "LAST CALL" — traffic-warden chase slapstick. Soft stylized 3D + hand-painted watercolour paint-over (volume first, contact shadows, DOF, atmospheric perspective). TOTAL 6s: SHOT 1 = 3s, one HARD CUT, SHOT 2 = 3s; each one continuous take, real-time speed (NO slow motion), animation ON TWOS (each key drawing held 2 frames, output 24fps). 16:9.
+
+TIRE HARD-RULE (HIGHEST PRIORITY)
+All tyres stay fully inflated, firm and perfectly ROUND at all times — braking, airborne or slamming down, the tyre outline is always circular: NEVER flatten, NEVER sag, NEVER deflate, NEVER look punctured or shredded, NEVER show rubber ripples or wrinkled sidewalls. Only a tiny contact patch at the ground with very slight elastic compression (no more than 10% of tyre height), snapping back to a perfect circle the very next frame. Do NOT apply exaggerated squash and stretch to the tyres — squash and stretch is only for the car's suspension/body and for the characters. WEIGHT-TRANSFER PHYSICS: on hard braking the car's momentum pitches forward — the NOSE dives DOWN and the TAIL heaves UP (classic brake dive), the front suspension compressing and the rear extending; this forward pitch is what flings the warden forward. BRAKING happens on the FRONT wheels — the skid marks and tyre-smoke come from under the FRONT tyres; because the tail lifts, the REAR wheels come OFF the ground and lay NO skid mark and make NO smoke.
+
+ACTIVE REFERENCES (in this exact order, all 100% match)
+1. @Image 1 — LOCATION (the SERPENTINE) + painterly style anchor: a flat 2D hand-painted watercolour plate — a mountain switchback road on a steep forested slope, the road's LEFT side dropping immediately into a long grassy slope down to a valley, a warm-hazy city skyline CLOSE and large down in the valley mist, ordinary everyday traffic. Flat 2D painted backdrop; never hard 3D. NO guardrails, NO kerbs, NO gantry signs, NO lamp posts, NO overpass.
+2. @Image 2 — 3D orange ROOFLESS TAXI: the whole roof torn off leaving only four tall, thin, wavy orange roof poles standing up from the body; NO glass anywhere and no broken glass; two separate front bucket seats each with its own headrest; black FULLY-INFLATED ROUND tyres, silver hubs, white "T" door logo, plate "404". 100% matches the reference.
+3. @Image 3 — DRIVER (3D): elderly woman — leopard silk headscarf over curlers, white cat-eye sunglasses, red lipstick, chewing gum; both hands never leave the wheel; calm and cocky, loving the chase.
+4. @Image 4 — BOY PASSENGER (3D): black curls, round glasses, yellow raincoat; sits in the BACK seat, NO seatbelt, BOTH hands gripping the two front-seat headrests; natural moderate-sized eyes.
+5. @Image 5 — SHORT ROUND WARDEN TONDO (3D) + his mint-and-cream SIDECAR MOTORCYCLE: short and round, aviator sunglasses, thick moustache, white helmet with a yellow beacon on top. He RIDES the motorcycle. The sidecar is EMPTY.
+6. @Image 6 — TALL THIN WARDEN LONGO (3D): very tall and thin, young, big eyes, NO glasses of any kind, chin mic. He is the one who gets THROWN off the car.
+7. @Image 7 — LONGO POSE AND COSTUME KEY (on the car's bonnet): feet planted wide, spine ramrod straight, chin up, one gloved hand thrusting an open PARKING-TICKET PAD straight out toward the driver, the other hand holding the pen; white helmet with yellow beacon and chin strap, mint-green tunic with brass buttons, yellow lanyard, mint shorts, white knee socks, black shoes. Use ONLY this pose and costume for Longo.
+HARD RULE: the one who flies off is ALWAYS the TALL THIN warden @Image 6/@Image 7 (no glasses); the one riding the motorcycle is ALWAYS the SHORT ROUND warden @Image 5 (sunglasses). Inside the car there is only the driver and the boy.
+
+LIGHTING (golden hour) Single cinematic light source, low warm golden-hour sun raking across the frame from one consistent side, held identical the whole sequence — never a second source, never overcast. Warm highlights, cool shadows; long hard-edged shadows in one direction; key + side-back gold rim on characters and helmet straps; tyre-smoke and dust glow GOLD in the backlight; smooth warm-to-cool sky gradient with NO sun disc.
+
+SHOT 1 (3s) — THE BRAKE AND THE LAUNCH, SEEN FROM BESIDE THE WHEEL
+CAMERA HARD-RULE: ground-hugging LOW angle — camera centre at tyre height (~25cm), mounted just BEHIND the taxi's LEFT REAR WHEEL, looking forward and slightly up. The rear wheel fills the left foreground (spokes and tread readable); we read it spinning fast, then stopping and LIFTING off the ground on the brake dive. The skid, the black skid marks and the gold smoke are FORWARD in the shot, under the FRONT wheels. Camera is hard-mounted to the car, jolts and stops dead WITH the car; it NEVER rises, NEVER cuts to a mid or high shot. Handheld life: micro-shake at speed, one big jolt on the brake, a bounce as the rear wheels land, settling into a small tremor.
+OPTICS: ~35mm, low mount, deep enough that the rear wheel, the front-wheel skid, the standing warden, the slope, the traffic and the distant city all read. Lens locked.
+ACTION TIMING:
+- 0.0–1.2s: the left rear tyre spins fast (spokes blur to a disc, tyre still perfectly ROUND), asphalt racing backward under the lens; ahead, Longo @Image 7 stands ramrod-straight on the bonnet, ticket pad thrust at the driver, brows down; the boy's curls stream above the back seat; Tondo's sidecar bike far ahead-right; a few ordinary cars on the road ahead and the switchback below.
+- 1.2–1.6s: THE BRAKE — the FRONT tyres lock and SKID, laying black skid marks and bursting GOLD smoke from under the FRONT wheels (front tyres stay perfectly round). The whole car pitches forward hard — NOSE DOWN, TAIL UP; the rear tyre by the lens stops spinning and LIFTS off the ground with a bright gap of light under it (NO mark, NO smoke behind it); the camera takes one hard jolt.
+- 1.6–2.1s: THE LAUNCH — the forward pitch hurls Longo clean off the bonnet FORWARD, in the car's direction of travel: his long body stretches into one straight line, helmet first, arms forward, legs trailing, the ticket pad STILL GRIPPED in his hand, a few tickets fluttering loose; he arcs forward down the road toward Tondo, past the traffic.
+- 2.1–3.0s: the rear wheels SLAM back down — the suspension absorbs it, nose lifts level, the body rebounds twice; tyres only take a tiny contact-patch compression and return to perfect circles; gold smoke drifts forward and disperses; the boy looks up watching him go; the driver calmly blows a pink gum bubble and pops it.
+HARD CUT — instant.
+
+SHOT 2 (3s) — THE LANDING (LOW SIDE TRACKING)
+CAMERA: low near-profile side tracking shot at sidecar height, ~4m from the bike; the motorcycle travels screen-LEFT → screen-RIGHT, settling centre-right, with the SIDECAR on the side NEAREST the camera so the landing is never hidden behind Tondo; background streaked into strong horizontal motion blur and speed-lines with a few blurred cars, the down-slope and close city readable back-left; handheld tremor, the biggest jolt on the landing; all tyres fully inflated and perfectly ROUND. Golden-hour light.
+OPTICS: ~40mm side view, locked.
+ACTION TIMING:
+- 0.0–0.9s: Tondo @Image 5 rides along dead serious, sunglasses fixed forward, the sidecar beside him EMPTY.
+- 0.9–1.5s: Longo @Image 6 flies in from the left frame edge BACK-FIRST, long limbs rigid, still gripping his ticket pad, face baffled.
+- 1.5–1.8s: THE LANDING — Longo drops bottom-first into the sidecar FACING BACKWARD, his long legs folding up over the rim; both men squash for 2 frames, Tondo pitched onto the handlebars, his helmet sliding down over his sunglasses, the sidecar suspension dipping and wobbling.
+- 1.8–3.0s: both dazed: Tondo pushes his helmet back up and slowly turns his head toward the sidecar, sunglasses slipping to his nose-tip, moustache twitching; Longo looks down at the sidecar, pats it, checks the ticket pad still in his hand, straightens his helmet; the two lock eyes and give a small shrug; the bike carries them onward to the right. Freeze.
+
+ANIMATION PRINCIPLES AND PHYSICS
+Full stylized-3D cadence on twos. Squash and stretch ONLY on the car's suspension and on the characters — NEVER on the tyres. Real braking weight transfer; the warden is launched FORWARD in the car's travel direction (not sideways, not backward). Skid marks and smoke only from the FRONT tyres. Ordinary traffic at steady normal speed. Anticipation, arcs, follow-through and overlap (lanyard, loose tickets, the boy's curls, moustache lagging a beat). ANATOMY LOCK: all characters stay solid and on-model — limbs NEVER detach, stretch off, dislocate or fly away; the thrown warden is a whole rigid body arcing through the air.
+
+AUDIO (SFX only) Engine and wind howl, tyre hum by the lens; the shriek of the locked FRONT tyres, the hiss of smoke, the thud of the rear wheels landing; passing traffic and a stray horn; one short yelp and a comic receding whoosh, paper tickets flapping. SHOT 2: motorcycle engine, a rising whistle, a muffled thud and spring creak, two short non-verbal grunts. No dialogue, no music, no subtitles.
+
+STYLE
+Soft stylized 3D animated-film look with watercolour paint-over — smooth matte forms, soft cel shading, thin sketchy character outlines; glossy taxi and motorcycle; watercolour 2D serpentine, valley and city per @Image 1; ordinary traffic painted in the same 2D style, muted and secondary; speed-lines and motion smear ONLY on fast passes and streaked backgrounds. Not photoreal. Hard media split: taxi, motorcycle and all hero characters are 3D; environment and background traffic are 2D painted.
+
+QUALITY
+Sharp readable frames and faces; solid on-model characters with intact anatomy (no detached/stretched/warped limbs or hands, no melting faces, no identity drift); ROUND inflated tyres every frame; clean holds on twos; motion smear and speed-lines ONLY where intended, the rest sharp; no ghosting, no flicker, no frame-skip stutter.
+
+POSITIVE CONSTRAINTS (LOCKS)
+TYRE LOCK (highest): all tyres always perfectly ROUND. SKID LOCK: skid marks and smoke ONLY under the FRONT wheels. BRAKE-PHYSICS LOCK: nose dives, tail rises, the warden launches FORWARD. CAMERA LOCK: Shot 1 entirely at tyre height beside the left rear wheel. POSE LOCK: Longo opens in the @Image 7 pose. PAD LOCK: the ticket pad stays in his hand from bonnet to sidecar. WHEELS-UP LOCK: on the brake BOTH rear wheels visibly leave the ground. TERRAIN LOCK: left side drops into a slope, city close and below, NO guardrail, kerb, gantry or overpass. LIGHT LOCK: golden hour, no sun disc. SEATING LOCK: driver and boy stay in their seats; the boy has no seatbelt and grips both headrests. GLASS LOCK: no glass, no broken glass. LANDING LOCK: Longo ends in the sidecar facing backward. CAST LOCK: the thrown one is always Longo (no glasses); the rider is always Tondo (sunglasses). Real time, NO slow motion; NEVER any blowout, explosion, fire, rollover or injury; no text, no logos, no subtitles.</pre></div>
+
+<h3>Scene 4 — Theo flying over the city, part 1</h3>
+<div class="card"><p class="meta"><b>Adapts:</b> Scene 4 part 1 (the opening rear tracking shot of the final flight edit). <b>Inputs:</b> @Video 1 = Theo (A3), which also carries city look and finish. Camera comes from the words.</p>
+<pre class="p">SCENE CONTEXT
+One continuous tracking shot in a stylized 3D animated feature, real time at full speed. A curly-haired teenage boy in a yellow raincoat hurtles through the air above a city district, alone, waving his arms in panic, his direction of travel toward the TOP EDGE OF FRAME. 16:9. One idea, one action, one camera strategy, one emotion: a thrown body, yelling and waving, crossing a city seen from high behind and above.
+
+ACTIVE REFERENCES
+@Video 1 — the boy's appearance: black curls, round glasses, mustard-yellow raincoat, red bandana, olive cargo shorts, striped socks, green high-tops, his gangly proportions and 3D character design. Also the city architecture, the daylight quality and the stylized feature-animation finish. His movement, orientation, the camera placement and the framing come from this prompt.
+
+LOCATION MAP
+A dense district of mid-rise apartment blocks lies beneath the shot: broad flat rooftops of grey gravel and tar with low parapets, rooftop vents and water tanks, narrow streets with small cars, green courtyard trees. A typical rooftop reads about as wide as his body is long. He flies level about 25 metres above the prevailing roofline. Because the camera sits behind and above him rather than at the zenith, the far blocks show their upper façades, and the district recedes into warm haze toward a high horizon line. Every block throws a long hard shadow in one consistent direction.
+
+FIRST FRAME AND SPATIAL BLOCKING
+The first frame is already in full motion — he is airborne and travelling fast. He lies along the left side of the frame with clear air around his silhouette and the open city to his right. His body is aligned vertically in the composition: head high in frame, feet low, whole figure visible. His body axis sits at roughly x 30%, and he spans about 60% of frame height.
+His BACK faces the camera and his belly faces the rooftops. His body is tilted about 10 degrees nose-up along its own length. His long arms extend past his head toward the top edge; his curls, raincoat and bandana trail toward the bottom edge.
+Nothing else occupies the air with him.
+
+FORMAT MODE
+One continuous shot, no cuts, real time end to end, full chase speed throughout.
+
+OPTICS
+84° classic wide rectilinear, lens locked for the whole shot. His acting reads through body shapes, limb asymmetry and the raincoat mass rather than facial detail. No zoom.
+
+CAMERA
+ONE camera strategy, set on a 45-degree axis: the camera sits high BEHIND and above him, looking forward and DOWN along the line of his body at about 45 degrees. The camera flies with him at exactly his speed, holding constant distance, so he holds his place and size in the left of frame while the city moves past.
+Screen direction is fixed: rooftops rise into frame from the horizon line at the TOP, sweep DOWN past him and exit through the BOTTOM EDGE, continuously, at one steady fast rate. Strong directional motion blur along that axis, heaviest on the nearest roofs.
+
+ACTION TIMING
+Throughout — ONE continuous panic, built from arm waves: shoulders jammed up, spine arched, fingers spread. First he throws BOTH long ARMS up and out in one big wave, elbows opening and closing, hands flapping at the wrist. Then he reaches desperately toward SCREEN-TOP with one arm at full stretch and recoils as his hand closes on nothing. Then a SECOND big wave, higher and faster, flapping twice. Then he throws one arm out sideways and it hangs there, trailing. His long legs make irregular startled jerks between the waves. His arms stay uneven through all of it; his position in frame stays steady.
+FINAL FRAME: still mid-wave, back to camera, the city still sweeping down past him.
+
+PHYSICS
+Real body weight on constant momentum: each wave rocks his torso and counter-rotates his shoulders. His body stays one coherent anatomical chain in every frame. Airflow runs head to feet: the raincoat is pressed flat to his back then cracks like a flag at the hem, the curls stream toward SCREEN-BOTTOM, the bandana and loose laces trail the same way, each a beat behind. His glasses stay on.
+
+LIGHTING
+One warm low afternoon sun as the single key. Sunlit gravel reads warm and bright, each block lays a long hard shadow, the street slots fall into cool shade. On him the sun rakes across his back and one shoulder. Thin warm haze toward the horizon.
+
+AUDIO
+Diegetic only: rushing wind, loud and continuous, cut by the crack of the raincoat on each wave, and one frightened wordless yell carried through the whole shot, his voice cracking. Beneath it, traffic hum and one distant horn. No dialogue, no music, no subtitles.
+
+STYLE
+Stylized 3D feature-animation finish: solid volume first, softly painted materials second — real contact shadows, real depth of field, atmospheric perspective. Body motion on twos, the arm waves and leg jerks briefly on ones, then back to twos. Camera, city, hair and cloth smooth inside a 24 fps render. Squash and stretch, arcing motion, follow-through and overlap on curls, hem, sleeves and bandana.
+
+QUALITY
+Readable character silhouette in every frame with correct human proportions and clean coherent anatomy through the waving. Natural 180-degree-shutter directional blur on the passing city and his fastest arm arcs, resolving into readable shapes. Clean rooftop and façade geometry, steady locked framing, smooth continuous scroll.
+
+POSITIVE CONSTRAINTS
+Exactly ONE character: the boy, alone in the air. His back faces the camera and his belly faces the rooftops in every frame. He WAVES his arms continuously. He holds his place at roughly x 30%, at a constant 60% of frame height. Travel toward SCREEN-TOP; hair and clothing stream toward SCREEN-BOTTOM. Level flight about 25 metres above the roofs. Camera high behind on a 45-degree axis at matching speed, fixed lens. Full speed through the final frame. No text, no watermark.</pre></div>
+
+<h3>Scene 4 — Theo flying over the city, parts 2 and 3</h3>
+<div class="card"><p class="meta"><b>Adapts:</b> Scene 4 parts 2–3. <b>Inputs:</b> @Video 1 = Theo (A3), appearance only; @Image 1 = city (A14). The resident comes from the words alone, as in the source. Take Shot 2 from one generation and Shot 3 from another.</p>
+<pre class="p">FORMAT
+Exactly 9 seconds, 16:9. THREE SHOTS, three seconds each, with hard cuts at 00:03.00 and 00:06.00. Real-time action throughout.
+
+A frightened teenage boy is carried through the air by uncontrolled momentum high above the city. An ordinary resident sees him flash past a window. From the street below, he continues flying across the gap between the buildings.
+
+ONLY TWO ACTIVE REFERENCES
+@Video 1 — HERO APPEARANCE ONLY. Preserve his gangly teenage proportions, black curls, round tortoiseshell glasses, mustard-yellow raincoat with the green star patch, red bandana, olive cargo shorts, striped socks and green high-tops. His design remains identical in all three shots. Do not reproduce this video's camera, action, setting, or editing.
+@Image 1 — CITY. Dense modern downtown, glass towers, vertical signage, rooftop equipment, railings, and sunlit street canyons. Controls architecture, materials, palette, and atmosphere, not camera framing.
+
+STYLE AND TONE
+Full stylized 3D animated-feature rendering with painterly textures, subtle sketch-line accents, solid forms, cinematic depth. Playful, high-energy physical comedy. The boy is genuinely frightened and has no control over his flight. He is not flying like a superhero, swimming or steering.
+
+SCREEN DIRECTION AND CONTINUITY
+His travel direction remains LEFT TO RIGHT in all three shots. Head and shoulders lead, torso and legs trail. He never reverses direction or gains control. No new launch, teleportation, repeated pass, or reset.
+
+SHOT 1 — 00:00.00–00:03.00 — EXTREME WIDE AERIAL
+High above the downtown rooftops, looking obliquely across the city. The boy is already airborne in the left third, moving toward screen-right; his FULL BODY is small, about 3–5 percent of frame width. The yellow raincoat makes him readable. A dynamic aerial camera travels diagonally alongside him with a broad lateral sweep; near rooftop edges move faster than the distant skyline. No push-in, no zoom, no orbit. He sails head-first, arms reaching then flailing, long legs kicking unevenly, head jerking toward the city below. Hair, raincoat and loose laces stream behind. He clears the rooftops without touching them.
+HARD CUT AT 00:03.00.
+
+SHOT 2 — 00:03.00–00:06.00 — INTERIOR WINDOW, RESIDENT LEFT, BOY OUTSIDE RIGHT
+Inside an ordinary upper-floor apartment. An ordinary adult resident stands in the LEFT THIRD in a three-quarter side/back view, watering a pot plant on the windowsill with a small watering can. A large window fills the RIGHT TWO-THIRDS, showing the sunlit city and open air. The resident is inside; the boy is entirely OUTSIDE.
+CAMERA: just behind and to one side of the resident at shoulder height, looking diagonally toward the window; moderately wide lens; enough depth of field to read both. A short, restrained lateral slide.
+00:03.00–00:03.70: the resident pours water calmly.
+00:03.70–00:04.70: the boy flashes LEFT TO RIGHT across the window, head-first and flailing — one continuous readable full-body pass at real speed. He never touches the glass. The resident notices mid-pour and keeps pouring, eyes following him, water now overflowing the pot onto the sill.
+00:04.70–00:06.00: the boy has cleared the window and does not return. The resident leans toward the glass, eyes wide, still pouring onto the floor. Do not slow the boy for the reaction.
+HARD CUT AT 00:06.00.
+
+SHOT 3 — 00:06.00–00:09.00 — STREET-LEVEL EXTREME LOW ANGLE
+Camera on the street far below, looking steeply UP between tall buildings. The boy appears high overhead, ABOVE THE ROOFLINES, a small complete silhouette crossing the sky left to right, his raincoat a yellow spot against the blue. A ground-based wide camera makes a brisk upward-right pan with a slight operator catch-up. Camera stays at street level; no crane, no fisheye. He passes over the roof edges without contact and exits upper-right. No landing, impact or disappearance behind a roof.
+
+ANIMATION AND PHYSICS
+Character performance on twos within a smooth 24 fps render. All twelve principles. An uninterrupted inertia-driven ballistic path; gravity acts naturally; no floating pause, slow motion or hang time. Flailing limbs express panic; they do not propel him. His glasses and bandana stay on.
+
+LIGHTING
+Warm afternoon sun, one consistent direction. Golden highlights on his raincoat and curls, cool skylight in shadows. Shot 2: the same daylight through the window, a quieter interior exposure, the window not blown out. Shot 3: a clear silhouette with warm rim light.
+
+AUDIO
+No music or dialogue. Shot 1: rushing wind and the raincoat cracking. Shot 2: quiet room tone, water trickling and splashing, a muffled exterior whoosh. Shot 3: distant traffic and a fast overhead wind pass.
+
+FINAL CONSTRAINTS
+Only @Video 1 for appearance and @Image 1 for the city. Exactly three shots of three seconds. Consistent left-to-right travel and unchanged design. Uncontrolled, frightened, inertia-driven flight. No close-up insert, superhero control, landing, slow motion, captions, or watermarks.</pre></div>
+
+<h3>Scene 5 — The rooftop chase</h3>
+<div class="card"><p class="meta"><b>Adapts:</b> Scene 5. <b>Inputs:</b> @Video 1 = revised rooftop previs (yellow Theo, red acrobats, black groom, white bride); @Video 2 = Theo (A3); @Image 1–5 = red acrobat, juggling club, city, groom, bride. The pursuit motive (from the transcript): he fell from the sky into their wedding and landed on the bride's father.</p>
+<pre class="p">SCENE CONTEXT
+A stylized 3D animated feature-film chase across city rooftops. A teenage boy sprints and parkours over rooftops in blind panic, fleeing a troupe of red-clad circus acrobats hunting him for revenge after he crashed their rooftop wedding — joined by the black-clad acrobat groom and the white-clad acrobat bride, husband and wife, who move as one. He is terrified and confused, breathless, eyes darting for a way out. The sequence ends with three acrobats converging on him at once. Real time — no slow motion, no speed ramps, no time-freeze anywhere. Rendered as a high-end animated feature: painterly textures, sketch-line edges, hand-crafted look matching the character art.
+
+ACTIVE REFERENCES
+@Video 1 — motion, camera and timing reference ONLY. Follow its camera placement, tracking behavior, character blocking, spawn timing of attackers, dodge rhythm and pacing exactly, at real-time speed. Its low-poly blockout look, grey primitives and colored stand-ins are NOT inherited — replace all geometry and style with the image references. The YELLOW figure is the boy; RED figures are the troupe; the BLACK figure is the groom; the WHITE figure is the bride.
+@Video 2 — the boy: gangly teenager, black curls, round tortoiseshell glasses, mustard-yellow raincoat with green star patch, red bandana, olive cargo shorts, striped socks, green high-tops. 100% matches the reference. Emotion: constant panic and confusion — wide frightened eyes behind the glasses, gasping breath, frightened back-glances, head whipping around searching for an escape.
+@Image 1 — the troupe: identical red-and-gold striped acrobats, red domino masks, gold sashes, black bow ties, thick black brows over intense cartoon eyes, red slippers. 100% matches the reference. All attacking acrobats share this exact design.
+@Image 2 — the juggling club: red bulbous body, gold band, white neck and knob, worn paint. Every club 100% matches this reference. Clubs are swung, thrown and caught; nobody has a blade in this scene.
+@Image 3 — the city: dense modern downtown in painterly watercolor-over-3D style, glass towers, vertical signage, rooftop water tanks, railings, HVAC units, streets far below. Controls architecture, materials, palette and atmosphere only, not camera framing.
+@Image 4 — the groom: black long-sleeved acrobat suit, black sash, black wrist wraps, black domino mask, large white bow tie at the collar, slicked-back black hair, brown eyes. 100% matches the reference.
+@Image 5 — the bride: white sequined acrobat suit, short white tulle skirt, white domino mask, long sheer veil dotted with silver stars, dark hair in a high bun, a white juggling club in her hand. 100% matches the reference. The groom and bride always move together as a pair.
+
+LOCATION MAP
+Rooftop level of the downtown from @Image 3. Foreground: concrete rooftop with pipes, low vents, a water tank, safety railings. Midground: adjacent rooftop edges and the gaps he leaps. Background: glass towers with hanging signage, a hazy street canyon far below. Warm afternoon sun from screen-right, long cool shadows.
+
+FIRST FRAME AND SPATIAL BLOCKING
+The first frame already contains the boy mid-sprint in the lower-center, x 50%, y 65%, back three-quarters to camera, running into depth, already in panic, one frightened glance flicking back. No empty establishing frame.
+
+FORMAT MODE
+Controlled multi-shot sequence mirroring @Video 1's structure. HARD CUTs only. Real time throughout.
+
+OPTICS
+SEGMENT 1–2 LENS LOCK = 84° classic wide, camera 1 to 1.5 meters behind the boy, rectilinear, no fisheye. FINAL SEGMENT LENS LOCK = 47° standard normal, camera 3 to 4 meters from him. No lens drift mid-segment.
+
+CAMERA
+Low tracking camera behind and slightly below the boy, matching @Video 1's tracker exactly: at his hip height, tilting and panning with each dodge, with physical operator settling and slight overshoot. No gimbal smoothness, no digital jitter.
+
+ACTION SEQUENCE
+BEAT 1 — Wide low angle on the rooftop skyline. The boy sprints into depth in full panic, nearly stumbling. Red acrobats drop from the sky onto the surrounding rooftops in somersaults and land in crouches, clubs ready — and among them the groom @Image 4 and the bride @Image 5 fall as a pair, side by side, her veil streaming, landing a beat after the reds.
+HARD CUT
+BEAT 2 — Tracking behind the boy as in @Video 1: he weaves hard left, snaps upright, cuts hard right — ducking under a horizontal club swing from an acrobat cartwheeling in from screen-left, vaulting a pipe, sliding under a second acrobat's thrown club that whips past his curls. Each dodge lands on the exact rhythm of @Video 1's weave. Acrobats keep springing into his path from above and from behind rooftop structures, missing by centimeters.
+HARD CUT
+BEAT 3 — FINAL SHOT, single continuous take, all three attacks converge in one readable composition. The boy drops into a fast knee slide — terrified, glasses askew, torso leaning back, grit kicking up from his sneakers, raincoat whipping forward from the sudden deceleration. Simultaneously: ACROBAT A plummets from directly above him, club raised overhead in both hands. ACROBAT B flies in from screen-left in a full flying kick at his head height. ACROBAT C charges in low from screen-right on a UNICYCLE, pedalling hard, club held out to the side. Behind him, at the roof edge, the groom and bride land shoulder to shoulder, their two clubs crossed low, sealing the only escape. He slides between all three in real time: the overhead club smacks the concrete where he just was, the flying kick whips above his head, the unicycle rider shoots past behind him and wobbles away — then he slips under the pair's crossed clubs and snaps back up to his feet without breaking momentum, still panicked, still running.
+
+ANIMATION STYLE
+Animated on twos: stepped 12 fps character motion with held frames on strong poses, over smooth camera movement. All 12 principles: heavy anticipation crouches before every leap and strike, squash and stretch on landings, extreme key poses with clear silhouettes, follow-through and overlap on curls, raincoat hem, bandana, the bride's veil, sashes — one to two frames behind the body. Secondary action: frightened glances, trembling hands, pushing his glasses back up mid-run, gravel kicked loose, pigeons scattering. No slow motion anywhere.
+
+PHYSICS
+Real weight: heel strikes, weight transfer, landings compress knees; clubs carry weight and spin on true arcs; the knee slide loses speed with friction; cloth and hair obey gravity with delayed overlap; dust drifts in the wind. Nothing floats, nothing teleports.
+
+LIGHTING
+Warm low afternoon sun from screen-right as the single key, long cool blue shadows, sunlit haze in the street canyon, warm rim light on his curls and the red silhouettes, the bride's white catching warm light and the groom's black reading as a dark silhouette. Painterly watercolor-tinted highlights matching @Image 3.
+
+AUDIO
+No dialogue, lips still. Fast footfalls on concrete, his gasping breath and one small frightened yelp, cloth snaps, clubs whooshing, a hard wooden clack as the overhead club hits concrete, the double clack of the crossed clubs, a squeaking unicycle, city rumble far below. No music, no captions.</pre></div>
+
+<h3>Scene 6 — The parade establishing shot</h3>
+<div class="card"><p class="meta"><b>Adapts:</b> Scene 6. <b>Inputs:</b> @Video 1 = parade previs; @Video 2 = Theo (A3); @Image 1–11 = Noodle, Captain Okto, snail, rocket, groom, red acrobat, bride, street crowd, construction building, character-to-balloon scale sheet (small figures beside the balloon), finished parade composition with crowd. At this distance the acting reads through silhouettes.</p>
+<pre class="p">SCENE CONTEXT
+The master overhead drone shot of "LAST CALL": the balloon parade passes down the central city boulevard; the giant inflatable Captain Okto glides slowly forward right next to the under-construction building, with a minuscule boy kneeling on the brim of his captain's hat. The acrobat troupe watches from inside the construction frame; a huge joyful crowd MARCHES through the street with the balloons. One continuous unbroken take, slow gentle pace.
+
+ACTIVE REFERENCES
+@Video 1 — blocking layout: controls FULL COMPOSITION only. Reproduce exactly its static high diagonal bird's-eye camera, geometry and screen layout: street diagonal bottom-left to top-right with white lane markings; brown building foreground-left; long low light-grey building foreground-right; light grey building background-left beside the BLUE-FRAMED CONSTRUCTION BUILDING; two grey blocks background-right; small cube bottom-left near the crossing (snail balloon); second cube center-left (rocket balloon); brown sphere right side deeper (dog balloon); green figure center-right lying horizontal, face to the right (Captain Okto); small yellow cube-with-head on the front of his head (the boy); small red + one black + one white figure strictly inside the construction building on the third level (the troupe). The layout does not control style. Ignore the placeholder look.
+@Video 2 — the boy: gangly teenager, black curls, round glasses, mustard-yellow raincoat, red bandana. 100% matches the reference; he kneels on the hat brim, facing down the road.
+@Image 1 — dog balloon NOODLE: giant tan-and-brown dachshund inflatable, long body, floppy ears, tongue out, red "NOODLE" collar, glossy nylon, white ropes. Replaces the brown sphere.
+@Image 2 — Captain Okto balloon: giant inflatable coral-pink octopus, navy captain's hat with gold anchor, huge friendly eyes, white sailor collar, coral tentacles with cream suckers, glossy satin. Face and hat FORWARD, mantle and tentacles trailing BEHIND. Replaces the green figure.
+@Image 3 — snail balloon: smiling green snail with a swirled yellow-and-orange shell, white ropes. Replaces the first cube.
+@Image 4 — rocket balloon: retro red-and-white rocket with portholes and a smiling face, white ropes. Replaces the second cube.
+@Image 5 — the groom: black acrobat suit, white bow tie, black domino mask. The small black figure.
+@Image 6 — the troupe: red-and-gold striped acrobats, red domino masks. The small red figures, about nine.
+@Image 7 — the bride: white sequined acrobat suit, tulle skirt, starry veil, white club. The small white figure.
+@Image 8 — crowd template: diverse everyday people, casual clothes, looking up — the template for the MARCHING parade crowd.
+@Image 9 — construction building: tall grey nine-floor concrete-frame tower mid-build, exposed pillars and floor plates, scaffolding, unfinished flat roof, tall yellow crane over the top. The blue building in @Video 1 must look exactly like this.
+@Image 10 — scale reference: the octopus balloon with three tiny human figures on it. Lock for scale: the boy is 1.5 times SMALLER than those already-tiny figures — a barely visible kneeling speck on the hat brim, closer to a grain than a figure. His yellow raincoat is the only thing that makes him findable.
+@Image 11 — MASTER SCENE REFERENCE (with crowd): the finished look of this exact shot — a high bird's-eye view down a crowded city street during a character-balloon parade, all balloons floating the same direction, each held by people on the ground with ropes, the street CROWDED WITH PEOPLE looking up, multi-story buildings of different colors, clear blue sky, bright sun, festive tone. This image defines the LOOK, ELEMENT PLACEMENT, CROWD DENSITY and SCALE RELATIONSHIPS: balloons dominate, people are tiny marching dots. Specific designs still follow @Image 1–@Image 4 and @Image 9; positions follow @Video 1.
+
+LOCATION MAP
+Physical world, top-down order (composition and proportions per @Image 11, positions per @Video 1): the boulevard runs diagonally from the bottom-left foreground to the upper-right background with the crosswalk in the lower-left corner. Foreground-left: brown building. Foreground-right: low light-grey building. Background-left: light grey building, then the CONSTRUCTION SITE from @Image 9 (concrete frame + yellow crane) standing right on the parade line. Background-right: two grey blocks. Depth plan: snail balloon near the FG crossing, rocket balloon mid street left-of-center, Noodle BG right, Captain Okto center-right mid street, horizontal, face to the right; the boy on his hat brim; the troupe on the construction building's third level; a LARGE CROWD OF MARCHING people fills the sidewalks and road between and around these anchors, dense like in @Image 11.
+
+FIRST FRAME AND SPATIAL BLOCKING
+First frame already contains everything in its layout position, framed like @Image 11: snail balloon over the crossing (FG left); rocket mid street left-of-center; Noodle BG right; Captain Okto horizontal center-right, face right, tethers taut; the minuscule boy kneeling on the hat brim, facing down the road; the construction site background-left with the yellow crane; on its third level the black groom center, the white bride beside him, the red troupe around them, ALL facing the balloon with hostile posture; a LARGE JOYFUL MARCHING CROWD in uneven clusters fills the street and sidewalks, many holding balloon ropes, everyone moving left to right with the balloons.
+
+FORMAT MODE
+One continuous locked-off take, no cuts, no pans, no zooms. Real time. Acting reads through body motion, not faces. Animation ON TWOS with all 12 principles: squash-stretch on the bobbing balloons, anticipation before each marcher's step, follow-through on veil, raincoat and ropes, ease-in/ease-out on the glide.
+
+OPTICS
+107° diagonal field of view, ultra-wide rectilinear drone look, high above the boulevard, looking down along the street from bottom-left to upper-right, exactly like @Image 11. Lens locked.
+
+CAMERA
+Locked-off news-helicopter drone position above the parade axis, physically still for the entire take; every movement comes from the animated elements. The left-right layout order never flips.
+
+ACTION TIMING
+Beat 1 (0–40%): the crowd marches in step, waving and pointing at the balloons; balloons bob on their ropes; the troupe holds motionless but hostile on the third level, veil and sashes drifting; the tiny boy kneels facing down the road and twice slowly turns his head toward the troupe, then forward.
+Beat 2 (40–80%): the great forward glide — Captain Okto glides slowly straight forward down the street, horizontal, top always up, face leading, tentacles trailing, gentle ease-in and ease-out; no rotation, no flip, no upside-down moment; the boy rides on the hat brim, turning once more toward the troupe; the marching crowd moves with it; the troupe tracks the balloon with hostile stares.
+Beat 3 (80–100%): the hold — the balloon holds its forward pose; marchers keep stepping in rhythm; veil, tentacle tips and the boy's raincoat settle with follow-through; hold on twos to the last frame.
+
+PHYSICS
+The balloons are huge lightweight inflatables: they bob and lean on the ropes, wobble with the glide; the tentacles sway softly. Captain Okto glides forward only, top up; it never rolls, turns in place or flips. The boy remains kneeling on the brim the entire take; the fabric barely dents under him. Marchers move with real mass and rhythm, feet meeting the asphalt in time.
+
+LIGHTING
+Bright warm hazy daylight from a high sun upper-left, long soft shadows toward lower-right, glossy highlights on the balloons, clear blue sky; the construction frame catches warm rim on its concrete edges.
+
+AUDIO
+Diegetic only — NO MUSIC: marching feet, crowd murmur, cheers, clapping, creaking ropes, the soft "whoomph" of the gliding balloon, wind, distant street noise.
+
+STYLE
+Stylized 3D animated-film look: smooth simplified forms, matte materials, soft cel shading, thin sketchy outline accents on characters, painterly city per @Image 9, glossy balloons, bright warm palette — @Image 11 brought to life.
+
+QUALITY
+Sharp readable frames, stable picture, natural colours, clean holds on twos, no ghosting, no flicker, no frame-skipping stutter; natural motion cadence with soft weight, no rubbery float; the marchers' steps stay in clear rhythmic sync, no sliding feet.
+
+POSITIVE CONSTRAINTS
+The boy kneels on the brim of Captain Okto's hat for the entire take; he never leaves it; his size is 1.5 times smaller than the tiny figures in @Image 10. The troupe appears only on the third level of the construction building, glaring at the balloon. The construction building is rendered exactly as @Image 9, not a plain blue building. Captain Okto only glides forward, face first, top always up, with no rotation. The street is CROWDED with a large joyful crowd marching in step, left to right. All balloons and the troupe stay in their @Video 1 layout positions; only the placeholders are replaced by their real designs.</pre></div>
+<h3>Scene 7 — Acrobats on the balloon (landings, puncture, blow-off)</h3>
+<div class="card"><p class="meta"><b>Adapts:</b> Scene 7 parts 1 and 2. The source wrote two prompts; the second repeats shots 1–2 and refines shot 3 (a small hole, one air wave, all ten thrown off, a white geyser to the last frame). This page gives only the refined prompt. Generate it in two or more batches; take shots 1–2 from the best landing take and shot 3 from the best blow-off take. <b>Inputs:</b> @Video 1 = the landing previs plus the closer high-angle shot-3 previs; @Video 2 = Theo (A3); @Image 1–8 = groom, bride, city, Noodle, street crowd, red acrobat, Captain Okto, parade arrangement; @Image 9 = a still of the small hole with the white air column (make it in SOUL first). The source model kept mixing up who held the weapon and kept flipping the balloon front to back: the purple stand-in and the WEAPON LOCK are the source fixes; the ORIENTATION LOCK is new and untested.</p>
+<pre class="p">STYLIZED 3D ANIMATED-FILM SEQUENCE, playful energetic parade comedy from "LAST CALL". Controlled 3-shot sequence, each shot one continuous take, real-time speed, NO slow motion, animation ON TWOS (every key pose held exactly 2 frames, stepped pose-to-pose, no mushy interpolation), FULL 12 PRINCIPLES applied throughout. 16:9 cinematic.
+
+ORIENTATION LOCK (HARD LOCK, ALL SHOTS): Captain Okto floats horizontally. His FACE and CAPTAIN'S HAT point FORWARD. His big round MANTLE swells up and BACK behind the head, and his eight tentacles trail BEHIND and below. The MANTLE TIP is the rearmost, highest point of his back. Never swap front and back.
+
+GLOBAL ACTIVE REFERENCES
+@Video 1 — blocking layout, controls CAMERA and RHYTHM only: match its per-shot framing, movement, shot order, pacing and the screen positions of its blockout figures: YELLOW figure = the boy standing on top of the balloon's head just behind the captain's hat; BLACK figure = the acrobat groom landing before him, back to camera; WHITE figure = the acrobat bride landing before him, back to camera, club in hand; RED figures = the troupe landing on the mantle; PURPLE figure = ONE OF THE TROUPE (same red design), the sword swallower with the sabre, landing on the mantle tip and stabbing it. Camera path: wide view from in front of the face along the back, then approach toward the mantle, then the closer mantle view. The blockout never controls style.
+@Video 2 — the boy: gangly teenager, black curls, round tortoiseshell glasses, mustard-yellow raincoat with green star patch, red bandana, olive cargo shorts, striped socks, green high-tops. 100% matches the reference. He is the yellow figure.
+@Image 1 — acrobat GROOM: black acrobat suit, black sash, white bow tie, black domino mask, slicked-back hair. The black figure.
+@Image 2 — acrobat BRIDE: white sequined acrobat suit, tulle skirt, white domino mask, LONG starry veil, large dark-brown eyes. The white figure. SHE ALWAYS HOLDS HER WHITE JUGGLING CLUB.
+@Image 3 — city location: wide sunny boulevard, glass-and-concrete buildings with trees, clear blue sky — the background art style.
+@Image 4 — dog balloon NOODLE: giant tan-and-brown dachshund, red "NOODLE" collar, glossy nylon, white ropes.
+@Image 5 — street crowd: diverse everyday people looking up — template for the crowd below.
+@Image 6 — TROUPE template: red-and-gold striped acrobat suit, red domino mask, gold sash, black bow tie, thick black brows — used for ALL troupe acrobats AND for the sword swallower: the purple figure in the layout is one of this troupe and IS A RED ACROBAT of this design.
+@Image 7 — Captain Okto balloon: giant coral-pink octopus, navy captain's hat with gold anchor, white sailor collar, coral tentacles with cream suckers, glossy satin. The big green figure in @Video 1. His skin is a stitched glossy SATIN FABRIC — it tears like cloth, not like rubber.
+@Image 8 — parade reference for SHOT 1's content ONLY (Captain Okto and Noodle in a line; a street below; buildings): use its balloons, crowd and city, but NOT its camera angle.
+@Image 9 — SHOT 3 HOLE-AND-AIR MASTER (context reference): the view from behind and above Captain Okto along his coral mantle toward its tip, Noodle floating ahead down the street. At the EXACT TOP-CENTRE OF THE MANTLE TIP there is ONE SMALL RAGGED HOLE with dark frayed edges, and out of it rises a THIN, DENSE, TALL WHITE COLUMN of escaping air, straight up out of the top of the frame. Use it as THE model for the hole and the settled air column. It shows the balloon AFTER the acrobats are gone. Do not copy its camera.
+
+SABRE LOCK (HARD LOCK, ALL THREE SHOTS): the SWORD SWALLOWER (the red @Image 6 acrobat who stabs the balloon) HOLDS HIS LONG THIN SABRE IN HIS HAND AT ALL TIMES — he lands with it, stabs with it, pulls it free, raises it in his victory pose, keeps gripping it while confused and while being blown off. He never drops it. If one hand gestures, the OTHER hand still grips the sabre. He is the ONLY character with a blade; everyone else holds juggling clubs.
+HOLE LOCATION LOCK (HARD LOCK, ALL THREE SHOTS): the ONLY damage to Captain Okto is at the EXACT TOP-CENTRE OF THE MANTLE TIP, exactly where @Image 9 shows it, directly under the sword swallower's feet — not on a tentacle, not on the hat, not anywhere else.
+
+SHOT 1 — THE TURN, THE ANGRY LANDINGS, THE STAB (~3s, per @Video 1's first read)
+CAMERA (per @Video 1): high-angle wide shot looking down from in front of Captain Okto's face along his head and back toward the far mantle; the camera then MOVES CLOSER AND DOWN toward the mantle, ending nearer its tip.
+CLUB LOCK: the bride is never without her white juggling club; her battle pose is built around it.
+ANGER LOCK: from the instant they land, the groom and bride are ANGRY — brows slammed down, eyes narrowed behind their domino masks, jaws clenched, coiled battle stances, their anger fixed on the boy.
+FIRST FRAME: the boy stands on top of the balloon's head just behind the captain's hat, looking BACKWARD toward the mantle and the city far below, shoulders slightly up, curls settling from the wind.
+ACTION TIMING: 1) a beat of stillness — he looks backward, a nervous shift from foot to foot; 2) something catches his attention — he SNAPS AROUND to face FORWARD, curls swinging; 3) IN THE VERY INSTANT he completes the turn, the groom LANDS before him on the head in an angry battle pose, HIS BACK TO THE CAMERA, head already snapped toward the boy; in that same instant the bride lands beside him, ALSO BACK TO CAMERA, club raised, glaring; they land exactly as he turns, as if waiting for him to see them; 4) the boy's reaction — LIGHT FEAR, not panic: a small flinch, eyes widen behind the glasses, a tiny gasp, hands up to his chest, one nervous step back on the satin, a quick swallow, shoulders hunching; the couple keep their heads turned to him the whole time; 5) the camera closes in toward the MANTLE; 6) the red troupe land in waves on both sides of the mantle in somersaults, spreading out; 7) LAST, the SWORD SWALLOWER — the purple figure of the layout, a RED acrobat of @Image 6 — flips in and lands on the EXACT TOP-CENTRE OF THE MANTLE TIP, sabre pointing STRAIGHT DOWN, the tip PIERCING the satin with a dull thunk; 8) the other red acrobats all turn and stare at him with an unmistakable "WHAT HAVE YOU DONE" expression — frozen, eyes wide.
+MICRO-ACTING: BOY — watchful glance back, weight shift, head-snap turn with curls swinging, flinch, widened eyes, lifted brows, tiny gasp, hands to chest, nervous step back, swallow, hunch, wary stare at the couple — light fear, contained, readable. GROOM — ANGRY: brows slammed down, narrowed eyes behind the mask, clenched jaw, low stance, gaze fixed on the boy the whole time. BRIDE — ANGRY: narrowed eyes behind the mask, brows drawn hard, club ready in her grip, coiled stance, gaze fixed on the boy. SWORD SWALLOWER — sabre in hand from the moment he enters frame.
+PHYSICS: each landing lands with weight, the satin bouncing under feet then settling; the couple stay balanced on the head, gazes locked on the boy; the boy's step back sinks his heels into the fabric; the sabre sinks into the taut satin at the mantle tip, the surface dimpling around it, his hand never leaving the hilt.
+CAMERA: starts high and wide over the head, pushes in downward toward the mantle, holding at the end on the mantle tip with the sword swallower; static once arrived, no cuts inside the shot.
+OPTICS: starts 63°, tightens to 47° as it approaches the mantle. Lens locked after the move.
+AUDIO: soft wind, thuds of landings on taut fabric, the boy's small gasp, the sabre's dull thunk, the troupe's collective sharp intake, no music.
+HARD CUT
+
+SHOT 2 — THE VICTORY POSE, THE WITNESSES (~2s)
+FIRST FRAME: medium shot on the mantle tip: the sword swallower crouched at the stab point, hand on the sabre hilt buried in the satin; two or three red acrobats around him staring at the blade.
+ACTION TIMING: 1) he YANKS the sabre out with a small fabric rasp — it stays in his fist; 2) he springs up into a circus TA-DA pose — one arm thrust up with the sabre to the sky, the other arm swept out wide, chest out, chin up, a proud grin; 3) the surrounding acrobats snap their eyes DOWN to his feet (the stab hole), then UP to him, then BACK DOWN — rapid, unsettled; 4) the satin quivers where the blade came out, a few loose threads lifting.
+CAMERA: static medium shot at chest height, the sword swallower centered. OPTICS: 47° normal, about 2.5–3 m away. Lens locked.
+AUDIO: the sabre rasping out of fabric, a proud "HOP!" from the sword swallower, rustle of heads turning, no music.
+HARD CUT
+
+SHOT 3 — SHOCK TO DISAPPOINTMENT, TRIUMPH TO BEWILDERMENT, THE SMALL HOLE, THE AIR WAVE, EVERYONE FLUNG OFF (~2s)
+CAMERA (HARD LOCK — fully replicate @Video 1's third read): closer to the mantle than the previous wide read, high-angle looking down at the mantle top; static, medium framing on the group; no camera movement. It overrides every other camera note, including the camera of @Image 9.
+STANDING LOCK: all ten acrobats START standing on the mantle exactly where the blockout places them: nine spread across it, the sword swallower at the tip. Satin visibly under every foot.
+TROUPE EMOTION ARC LOCK: the shot OPENS with all nine LOOKING DOWN AT THE SPOT UNDER THE SWORD SWALLOWER'S FEET in SHOCK — eyes round, brows high, mouths open, bodies stiff. Then SHOCK TURNS TO DISAPPOINTMENT: eyes half-lid, brows sag, shoulders drop, heads shake, hands go to faces and hips. Then they are BLOWN OFF IN THAT SAME DISAPPOINTED POSE.
+SWORD SWALLOWER EMOTION ARC LOCK: he OPENS still in his TA-DA triumph — sabre to the sky. Then TRIUMPH TURNS TO NON-UNDERSTANDING: arms sink, the grin melts, brows lift high and asymmetrical, eyes go wide and lost, shoulders rise into a puzzled shrug, his free hand opens palm-up — "what? what did I do?" — while the other hand keeps the sabre. He is flung off in that bewildered pose.
+SMALL HOLE LOCK (per @Image 9): the stab cut opens as ONE SMALL RAGGED HOLE about one palm wide with a DARK FRAYED RIM, a few threads snapping — then the tear STOPS. No long split, no seam unzipping, no collapsed section. A short sharp cloth RIP, not a rubbery bang.
+AIR WAVE LOCK: the INSTANT the hole opens, ONE VISIBLE RING OF AIR bursts out across the mantle — a translucent white rippling shockwave with soft heat-haze and a thin mist rim, flattening the satin as it passes — and within two or three frames it hits ALL TEN acrobats and FLINGS THEM OFF radially, out of the top and sides of frame.
+TOTAL BLOW-OFF LOCK: ALL ten leave the balloon. Nobody grabs on, nobody stays. By the end the mantle is COMPLETELY EMPTY.
+WHITE GEYSER LOCK (per @Image 9): after the wave, a THIN, DENSE, TALL WHITE COLUMN rises STRAIGHT UP out of the hole at full force until the VERY LAST FRAME.
+ACTION TIMING: 1) (~0.3 s) the nine stare down in SHOCK; the sword swallower still riding his triumph. 2) (~0.5 s) SHOCK TO DISAPPOINTMENT, staggered by two frames and then HELD: one slaps a palm to his forehead and drags it down; one covers his face with both hands and shakes his head; one plants hands on hips and shakes his head; one points at the hole, then flips the hand open toward the sword swallower — "look what you did"; one spreads both palms in a weary "seriously?" shrug; one folds his arms with a flat, half-lidded stare; one pinches the bridge of his nose; one tips his head back to the sky, arms limp; one sits straight down on the satin, face in his hands. 3) (~0.4 s) TRIUMPH TO BEWILDERMENT: the sword swallower notices the ring of disappointed faces; arms sink, sabre lowering but still gripped; he looks LEFT, RIGHT, over his shoulder and back, getting nothing but disappointment; then he looks down at his own feet. 4) (~0.2 s) THE SMALL HOLE opens per SMALL HOLE LOCK. 5) (~0.4 s) THE AIR WAVE throws all ten off — the sword swallower first, straight up, still bewildered, SABRE STILL IN HIS FIST; then the nine, each STILL FROZEN in his disappointed pose. 6) (~0.2 s, to the end) the mantle is EMPTY; the small hole and the white column remain, as in @Image 9.
+MICRO-ACTING: the NINE — open in SHOCK (heads down at the spot under his feet, round eyes, high brows, open mouths, stiff bodies, a lean-in, a crouch, a small flinch); then the CHANGE to DISAPPOINTMENT (eyes half-lidding, brows sagging, mouths flattening, shoulders dropping, nine different poses held); then flung off IN THOSE EXACT POSES, only loose cloth and limbs trailing. THE SWORD SWALLOWER — open in TRIUMPH (sabre to the sky, chest out, proud grin); then NON-UNDERSTANDING (arms sinking, grin melting, brows high and asymmetrical, eyes wide and lost, shrug, head tilt, free palm up, head turning left / right / over the shoulder / back, then the look down); then thrown straight up first, still bewildered, sabre never leaving his fist.
+PHYSICS: the puncture fails as one SMALL localized fabric hole per @Image 9 — bulge, pucker, a short split, a few snapped threads, a dark frayed rim, then it holds at palm size; the release drives ONE fast expanding air wave across the mantle that flattens the satin and gives one hard radial shove to every acrobat, lifting all ten clean off and throwing them up and outward on real arcs, out of frame; none touch the balloon again; behind the wave the air settles into a thin dense white column at full force to the last frame; the rest of the balloon stays taut; his grip on the sabre never breaks.
+OPTICS: locked to @Video 1's closer high-angle framing, 47–63°, deep focus.
+LIGHTING: same sunny daylight and sky fill as the previous shots, contact shadows under every acrobat until they leave, the red figures clearly separated from the coral satin, the column bright white.
+AUDIO: the tail of his proud "HOP!" over a beat of shocked silence; a chorus of disappointed groans, tuts, sighs and face-palm slaps; his puzzled "mm? …mm-mm?"; a short sharp cloth RIP; one deep WHUMP as the air wave bursts; ten short startled yelps fading; then the steady hissing ROAR of the column to the final frame; no music.
+
+SEQUENCE WIDE LOCK
+Same world through all three shots: stylized 3D animated film look — smooth forms, matte materials, soft cel shading, thin sketchy outlines on the acrobats; painterly watercolor city from @Image 3; glossy stitched-satin balloon per @Image 7 and the dog balloon @Image 4; bright saturated festive palette. The boy's design is locked to @Video 2. The balloon is a huge fabric inflatable that tears like cloth; the only damage is one SMALL hole at the mantle tip. No music — diegetic sound only. No text, no logos, no subtitles, no UI. The blockout figures never appear in the final render. The purple figure is a RED acrobat from @Image 6 in every shot, and he holds his sabre in every frame.</pre></div>
+
+<h3>Scene 8 — Captain Okto jets through the city</h3>
+<div class="card"><p class="meta"><b>Adapts:</b> Scene 8. <b>Inputs:</b> @Video 1 = simplified city-flight previs (plain pink cube, flat-color city); @Video 2 = Theo (A3); @Image 1–5 = city, Captain Okto, groom, bride, crew-placement drawing. The source's first previs had a detailed balloon model; Seedance then took the angle of the city image and lost the wide view. Its second try made the balloon too big and too slow. "Keep its size, position and path" and "the escaping air is what pushes him" were the fixes.</p>
+<pre class="p">STYLIZED 3D ANIMATED-FILM SHOT, playful energetic parade comedy from "LAST CALL". ONE continuous unbroken master shot (no cuts), real-time speed, NO slow motion, animation ON TWOS, FULL 12 PRINCIPLES applied. 16:9 cinematic.
+
+GLOBAL ACTIVE REFERENCES
+@Video 1 — blocking video, THE MASTER for this shot: it controls CAMERA, FRAMING, SCENE STRUCTURE, MOVEMENT PATH, TIMING and SCALE. One continuous 4-second shot, static overhead bird's-eye camera high above the city, looking down at a slight angle over several blocks. CAPTAIN OKTO IS MARKED AS A PINK CUBE — it enters upper-left, flies left-to-right between the buildings of the far-left block, dips briefly behind a building, emerges in the middle block weaving between white and tan skyscrapers, crosses the street over the rooftops of the rightmost block, and exits toward the upper-right corner. Reproduce this video exactly: same camera, same path, same pacing, same size relative to the city. The blockout never controls style.
+@Image 1 — city location: bustling city from a high elevated view, multi-lane roads, tall glass-and-concrete buildings, bright hazy daylight; cars and trucks on the roads; people on the sidewalks are SUPER TINY — dots.
+@Image 2 — Captain Okto balloon: giant coral-pink inflatable octopus, navy captain's hat with gold anchor, white sailor collar, coral tentacles with cream suckers, glossy finish. In this shot the TIP OF HIS MANTLE IS PUNCTURED — a small torn hole at the rear top of the mantle, from which AIR BLOWS OUT BACKWARD in a steady jet, and THIS ESCAPING AIR IS WHAT PUSHES HIM FORWARD, face and hat first, tentacles streaming behind like a real octopus jetting through water. He REPLACES the PINK CUBE at EXACTLY the cube's size and position.
+@Image 3 — acrobat GROOM: black acrobat suit, white bow tie, black domino mask. He clings to the balloon's head on the RIGHT side.
+@Image 4 — acrobat BRIDE: white sequined suit, tulle skirt, white domino mask, long starry veil. She clings on the LEFT side: one hand holds her white juggling club, the other grips the balloon.
+@Video 2 — the boy: black curls, round glasses, mustard-yellow raincoat, red bandana. 100% matches the reference. He clings to the hat in the CENTER with both hands.
+@Image 5 — CREW PLACEMENT LAYOUT: WHITE mark = the bride on the left; YELLOW mark = the boy in the center; BLACK mark = the groom on the right. The crew holds exactly these spots the whole shot.
+
+PROPULSION (HARD LOCK): Captain Okto flies FACE-FIRST; from the hole at the rear of his mantle a continuous JET OF AIR blows out backward — soft stylized air streaks and puffs trailing behind — like a deflating balloon rocketing forward. The air jet is the ONLY thing propelling him along the @Video 1 path. He does not deflate fully — he stays a big inflated balloon, leaking and thrusting. His tentacles stream and ripple behind him.
+ORIENTATION LOCK: face and hat always lead; mantle and tentacles always trail. No rotation, no flip.
+SCALE LOCK (HARD): EXACTLY the size of the pink cube relative to the buildings; occluded by the same building the same way; never bigger or smaller. The three passengers are correspondingly small figures.
+SHOT LOCK (HARD): the shot IS the blockout with the placeholders replaced: identical camera, entry point, weaving path, occlusion, street crossing, exit and 4-second pacing.
+CREW POSITION (HARD LOCK per @Image 5): left-to-right on the head — bride, boy, groom. They never fall off, swap or leave the head.
+
+FIRST FRAME (matching @Video 1): static overhead view at a slight angle over the city — grey streets with cars and dot-people, white, tan and grey buildings, green park blocks, crosswalks; Captain Okto at the pink cube's size and spot, already entering upper-left between the far-left buildings, face first, a jet of air already streaming from his mantle; the three passengers in their @Image 5 spots, hair, raincoat and veil streaming.
+
+ACTION TIMING (continuous, exactly per @Video 1's path and pacing): propelled by the air jet, the balloon weaves left-to-right: through the far-left block, briefly DIPPING BEHIND a building (balloon, crew and air trail pass behind it and emerge), weaving between the middle block's skyscrapers, crossing the street above the rightmost block's rooftops, and EXITING upper-right at the same moment the pink cube does. The passengers hold on all the way; the bride keeps her club in one hand; the boy clings to the hat with both hands. Below, cars move and dot-people cross.
+
+CAMERA: static overhead bird's-eye, exactly @Video 1's framing — locked, no cuts, pans or zooms.
+OPTICS: near-orthographic wide view matching @Video 1's field of view. Lens locked.
+PHYSICS AND MATERIALS: steady rearward jet, steady forward motion with slight bobbing and a gentle wobble; the torn edge of the hole flutters; the crew hold on with real grip, weights shifting with the sway; the occluding building hides the balloon and trail cleanly.
+LIGHTING: bright warm daylight from upper-left, long soft shadows, glossy fabric catching the sun.
+AUDIO: diegetic only — NO MUSIC: the continuous hissing rush of escaping air, flight wind, city hum far below, faint traffic, the passengers' small grunts of effort.
+STYLE: stylized 3D animated film look — smooth forms, matte materials, soft cel shading, thin sketchy outlines on the characters; painterly city from @Image 1; glossy balloon per @Image 2; soft stylized air streaks; bright saturated palette.
+QUALITY: sharp readable frames, stable picture, natural colours, clean holds on twos, no ghosting, no flicker, no frame-skipping stutter; natural motion cadence with soft weight, no rubbery float.
+
+POSITIVE CONSTRAINTS
+The shot reproduces @Video 1 exactly — camera, path, timing and scale. Captain Okto is the pink cube's size and follows its exact path. A visible air jet blows out of the mantle hole for the whole shot and pushes him forward; he stays inflated. Exactly three characters cling to the head in the @Image 5 order, first frame to last. The pink cube and the placement-mark colors never appear in the final render. No music — diegetic sound only.</pre></div>
+
+<h3>Scene 9 — The vow renewal</h3>
+<div class="card"><p class="meta"><b>Adapts:</b> Scene 9. <b>Inputs:</b> @Image 1 = city; @Image 2 = elderly couple; @Image 3 = Captain Okto balloon (A11); @Image 4 = registrar dressed (SOUL 291); @Image 5 = registrar in the swimsuit (Seedream 502). <b>700-plan change (2026-12-01):</b> the A13 video was cut to save credits; two stills replace it. The stills control appearance only, including tattoos; this prompt supplies setting, timing and acting, so his smile and white background are not carried over. Do not write "blush": the source wedding prompt asked the priest to blush and he turned red.</p>
+<pre class="p">STYLIZED 3D ANIMATED-FILM SHOT from "LAST CALL" — playful slapstick comedy. ONE continuous take, approximately 5 seconds, real-time speed, NO slow motion. Animation ON TWOS. Apply the principles of animation with control — appeal, staging, anticipation, timing and follow-through — but NEVER at the cost of anatomy: characters stay solid and on-model. 16:9 cinematic.
+
+SCENE CONTEXT
+A small private vow-renewal ceremony in a sunny SUMMER city park — only the elderly couple and the town-hall registrar, no guests.
+The couple stand TOGETHER at the front and SLOWLY lean toward a kiss, keeping a clear GAP between their faces. The registrar stands far back under a flower arch, visible through that gap, eyes closed, gently mouthing the words over an open ledger held in both hands.
+While the couple are still leaning in, the giant Captain Okto INFLATABLE, punctured and losing air, FLASHES past behind them, a jet of escaping air blasting from its mantle.
+Through the gap, we SEE the rushing air whip the registrar's burgundy robe, gold chain of office AND ledger away to the right. His HANDS stay frozen in the exact "holding an open ledger" position, cupping EMPTY AIR. His feet stay planted and his EYES STAY CLOSED. He has not noticed.
+
+ACTIVE REFERENCES
+@Image 1 — CITY: the distant skyline and its watercolour look.
+@Image 2 — THE COUPLE: the GROOM is very tall and thin, bald with a white moustache, in a cream linen suit with a lilac pocket square. The BRIDE is tiny, with a short white curly perm, pearl earrings, a lilac skirt suit and a small posy of violets. Match faces, proportions and clothing. They stand TOGETHER in the FOREGROUND, framed knees-up, facing each other, slowly leaning toward a kiss — he bends far down, she rises on tiptoe. Keep a visible gap between their faces. They have NOT kissed yet.
+@Image 3 — CAPTAIN OKTO INFLATABLE: giant coral-pink octopus, navy captain's hat, white sailor collar, coral tentacles with cream suckers, glossy satin. PUNCTURED at the mantle tip and LOSING AIR; a white jet of escaping air blasts from the rear, sending it forward like a released balloon. Slightly floppy and shaking. No ropes or handlers. COLOSSAL — several storeys long. On its head three tiny passengers: a white figure with a veil, a boy in a yellow raincoat, and a black figure. They appear ONLY as indistinct blurred silhouettes.
+@Image 4 and @Image 5 — THE REGISTRAR, BEFORE (@Image 4) AND AFTER (@Image 5): the SAME man in both images.
+BEFORE the wind (@Image 4): very stout body, round face, rectangular glasses, grey side hair, burgundy robe, gold chain of office, a big green leather ledger.
+AFTER the wind (@Image 5): the same face, glasses, grey hair and body; hairy chest and round belly; a vintage navy-and-white striped one-piece swimsuit to mid-thigh; anchor and swallow tattoos on both forearms and an anchor-and-heart tattoo on his upper arm; brown leather sandals. His hands are empty.
+Preserve the tattoo designs, colours, sizes and placement shown in @Image 5.
+REFERENCE ROLE: use @Image 4 and @Image 5 for his identity and appearance only. Do NOT copy their background, framing or pose.
+
+CAST LOCK
+Only THREE people stand in the scene: the couple from @Image 2 and the registrar from @Image 4 and @Image 5. NO guests, chairs, photographer or bystanders. The three balloon passengers never stand on the ground.
+
+LOCATION MAP
+An EMPTY SUMMER park with green lawn and tall leafy trees at the sides. The skyline from @Image 1 soft and distant. A few rose petals drift from the flower arch. No autumn colours.
+The couple stand in the FOREGROUND, close to camera, framed KNEES-UP — groom on the LEFT, bride on the RIGHT.
+The registrar stands FAR BACK, about 8 metres behind them, under a tall white FLOWER ARCH of white, cream and pale-pink roses. His full body visible, facing camera, about one third of the couple's on-screen height. Keep him clearly visible through the gap. Leave open lawn behind him for the balloon's path.
+
+FIRST FRAME
+Straight-on at chest height. The tall groom is LEFT and the tiny bride is RIGHT, large in the foreground, framed knees-up, facing each other and just beginning to lean in. Through the clear gap between them, the small full-figure registrar stands far back under the flower arch, matching the dressed appearance of @Image 4, eyes closed, the green ledger OPEN in both hands, softly mouthing silent words. Empty summer lawn around them. A few petals drift. Nobody else in the scene.
+
+FORMAT MODE
+16:9 cinematic. ONE continuous approximately 5-second take. No cuts, slow motion or speed ramps.
+
+OPTICS
+Approximately 63° field of view, rectilinear. Camera about 3.5 metres from the couple; the registrar about 11–12 metres from camera. Deep focus.
+
+CAMERA
+Completely still at chest height for the whole take. No pan, zoom, push-in or shake.
+
+COMPOSITION
+Keep an OPEN corridor between the groom and bride throughout the shot; their leaning-in never hides the registrar. The couple stay large at the sides of the frame. The registrar stays smaller in the distance, clearly visible under the arch. The balloon crosses behind the registrar, LEFT to RIGHT, without changing the camera position.
+
+ACTION TIMING — APPROXIMATELY 5 SECONDS
+Beat 1 — THE KISS, 0.0–2.0 s: the couple VERY SLOWLY lean toward each other, his long frame bending, her heels lifting; she lifts her posy slightly. Faces stay apart. Behind them, the registrar keeps his eyes closed, mouthing silently over the open ledger.
+Beat 2 — THE PASS, 2.0–2.2 s: Captain Okto flashes from the LEFT edge to the RIGHT edge, so large that its top and bottom extend beyond the frame — a fast smear of coral body and coral tentacles, the white air jet trailing. The rushing air pulls the registrar's robe, chain AND ledger away to the RIGHT. Feet planted, eyes CLOSED, hands still in the open-ledger position, now empty. He now matches the AFTER appearance of @Image 5.
+Beat 3 — THE COUPLE REACT, 2.2–3.2 s: FIRST they flinch at the WHOOSH — shoulders up, eyes squeezed shut, the groom's moustache blown flat. THEN they recover and turn toward the registrar, and stop when they see him. He still has not noticed; give a brief clear view of his empty hands.
+Beat 4 — HE NOTICES, 3.2–4.0 s: he opens his eyes, looks at his empty hands, pauses, then looks down at himself. Small movement of eyes and mouth only. No huge eyes, shaking, shouting or skin-colour change.
+Beat 5 — HE COVERS UP, 4.0–5.0 s: one forearm across his chest, the other hand lowered in front of the swimsuit, shoulders drawn in, knees together. Small and clear. Hold on all three to the end.
+
+ANIMATION
+Stylized 3D ON TWOS: held key poses, controlled follow-through in hair, fabric and petals. The couple's reaction has TWO stages: flinch, then turn. The registrar is NOT thrown or spun. His embarrassment lives in timing, gaze and posture. Captain Okto moves like a soft deflating balloon, wobbling during the pass, not a rigid vehicle.
+
+PHYSICS
+Petals swirl briefly in the passing wind, then settle. The robe, chain and ledger leave frame to the right; nothing lands on the lawn. Glasses, swimsuit and sandals stay in place. The couple are pushed slightly but stay standing.
+
+LIGHTING — GOLDEN HOUR
+Warm golden-hour sun from one consistent side, long soft shadows in one direction, a gentle rim on the couple, registrar and arch, soft haze on the skyline. Natural skin colours; the registrar's face never turns red or pink.
+
+AUDIO
+Diegetic only, no music. Birdsong and rustling leaves before the pass. At the pass: one sharp WHOOSH, the hiss of escaping air, cloth snapping, the chain jingling, ledger pages fluttering away. Two brief startled gasps. A small intake of breath from the registrar when he notices. No spoken words, subtitles or lip-sync.
+
+STYLE
+Stylized 3D animated-film look — smooth forms, matte materials, soft cel shading, thin sketchy outlines matching @Image 2, @Image 4 and @Image 5; the inflatable per @Image 3 with a satin sheen; the distant city in the watercolour look of @Image 1. Motion blur and speed-lines ONLY during the pass.
+
+QUALITY
+Sharp, stable, readable faces and body shapes. No detached or stretched limbs, warped hands, melting faces or changing identities. The registrar stays the same man before and after the reveal; his tattoos and swimsuit match @Image 5. No changing tattoo patterns, disappearing tattoos, red-face effect or exaggerated facial distortion. No ghosting, flickering, extra people or autumn leaves.
+
+POSITIVE CONSTRAINTS
+ONLY the vow-renewal shot. SUMMER park, warm sunset light, a few drifting petals. Groom left, bride right, leaning slowly, never kissing before the pass, the registrar always visible between them. The couple react FIRST, then turn. The wind takes the robe, chain AND ledger; his hands hold empty air; eyes closed briefly; feet planted. Then he notices and quietly covers up. NO blushing. Tattoos preserved. Captain Okto crosses LEFT to RIGHT once, propelled by its own air. ONE continuous shot, static camera, deep focus, real time, on twos. No dialogue, music, subtitles, text, logos or watermarks.</pre></div>
+
+<h3>Scene 10 — The sky rescue</h3>
+<div class="card"><p class="meta"><b>Adapts:</b> Scene 10 (version four; all five shots came from one generation). <b>Inputs:</b> @Image 1–4 = bride, Theo (A1), groom, sky. Keep the hand assignments: the groom catches his LEFT hand, the bride his RIGHT. Shot 5 uses screen-left and screen-right for the looks, as the source did. The source text contains the Russian word "кадр" (storyboard frame) as frame labels; this version uses "board".</p>
+<pre class="p">SCENE CONTEXT
+ANIMATION RULE FIRST: characters animated ON TWOS (stepped 12 fps, held frames on strong poses), secondary action throughout, ALL twelve principles of animation with feature-film polish. COMPOSITION LAW: off-center thirds, one attention magnet per frame, eye led by the brightest spot, background in a narrow tonal range; the heart-shaped double parachute IS the story event and the only warm accent in a blue-and-white sky. VOICE RULE: ONE line of dialogue, in ENGLISH, natural and emotional. TEXT RULE: NO text, letters, symbols, subtitles or UI anywhere; the split-screen seam in shot 2 is a clean picture edge, not a graphic. RESCUE RULE: the bride and groom are ALLIES, a couple in love — they reach ONLY for the boy — the groom catches his LEFT hand, the bride his RIGHT hand — and once he hangs safe between them they gaze only at each other. PARACHUTE RULE: the parachutes come OUT OF THE COUPLE'S OWN COSTUMES. NO backpack, NO pack, NO harness, NO straps, NO buckles, NO visible rig. Each pulls a thread at their own shoulder and the canopy unfurls straight out of the back of the costume they already wear; only the canopy and its lines are new in frame. HANDS RULE: the boy carries NOTHING — both hands empty and open the whole time. CAMERA RULE: super-cinematic, slightly documentary — a breathing handheld operator with momentum and a light overshoot on every change of direction. Story logic: the balloon has failed and dropped away far below, out of frame; the three are in free fall. They catch him by both hands, pull their threads — two canopies in red-and-cream big-top stripes unfurl and, side by side, form ONE heart in the sky. Held between them, the boy dares to open his eyes, realizes he is not falling, sees a happy groom on his left and a happy bride on his right, calms down — and, sheepish, asks for a ride home. Real time. Facial expressions always present, including in the wides; no tears.
+
+ACTIVE REFERENCES
+@Image 1 — ACROBAT BRIDE, on the boy's RIGHT side (screen-left): catches his right hand with her free hand, pulls the thread at her own shoulder, then gazes at the groom. Acting: locked rescue focus → strain at the jolt → love with star-sparkles → beaming. Her bouquet stays with her. Nothing added to her back.
+@Image 2 — the boy, exactly as in this reference: BOTH HANDS EMPTY, glasses on, nothing on him. Acting: free-fall yell with eyes squeezed shut, arms flailing → caught, eyes still shut → the jolt cuts the yell to a hiccup, he hangs limp, breath held → one eye opens → both → realization → looks screen-right (groom), looks screen-left (bride) → long exhale, shaky relieved smile → sheepish line. He has no parachute; he hangs from their two hands.
+@Image 3 — ACROBAT GROOM, on the boy's LEFT side (screen-right): catches his left hand, pulls the thread at his own shoulder, then gazes at the bride. Acting: rescue focus → strain → adoration with star-sparkles → beaming. Nothing added to his back.
+@Image 4 — sky background: cloud deck far below, open sky; clouds stream UP past the falling trio, then slow to a drift once the canopies open.
+The ONLY element not in the references: the two red-and-cream striped canopies with their thin lines, which side by side read as one heart.
+
+LOCATION MAP
+High open sky of @Image 4; no city and no balloon in frame. Sun high above, out of frame — warm rim from above, faces filled by bounce off the clouds. Screen order whenever the trio faces camera: BRIDE screen-left — BOY center — GROOM screen-right. After the canopies open they sink slowly, drifting toward screen-left.
+
+FIRST FRAME
+Shot 1 first frame, board 15: the camera floats among the cloud tops looking steeply UP. Soft cloud towers rise into the bottom and left edges of the frame (blue-grey shaded undersides — the darkest tones in frame); open mid-blue sky above; at the upper-right third (x ~68%, y ~30%) ONE tiny bright glinting dot — a sun-caught speck, not a drawn star shape — the brightest point in the frame and its only magnet.
+
+FORMAT MODE
+Five shots, four hard cuts, 21.0 s: Shot 1 = 0:00–3.5 s (board 15, the speck becomes the falling trio) → Shot 2 = 3.5–6.0 s (board 16, diagonal split-screen, the two catches) → Shot 3 = 6.0–9.5 s (board 17, threads, canopies, the jolt) → Shot 4 = 9.5–13.0 s (board 18, very wide: the heart) → Shot 5 = 13.0–21.0 s (board 18, three-shot: waking, the looks, the line). HARD CUTs only. Real time.
+
+OPTICS
+SHOT 1 = 84° wide, steep low angle up from the cloud tops. SHOT 2 = two simultaneous 47° close-up panels. SHOT 3 = 84° wide at the trio's height, three-quarter front from the bride's side. SHOT 4 = 92° very wide from well below and ahead. SHOT 5 = 63° three-shot waist-up, easing to 47° on the line. Lens locked within each shot.
+
+CAMERA
+Shot 1: the operator floats among the cloud tops, tilted steeply up, breathing; the speck comes straight at us and grows — the camera keeps it at the upper-right third with a slow tilt, and only in the last second lets the trio swell toward the lens, a light overshoot. Shot 2: ONE straight diagonal seam from the bottom-left corner to the top-right corner divides two live panels; in each the camera falls at arm's length beside the grip, a handheld tremor from the wind. Shot 3: camera at the trio's height, three-quarter front from the bride's side, falling with them while the clouds stream up; when the canopies snap open the operator lurches UP after them, overshoots, then settles. Shot 4: camera far below and ahead, looking up; a slow floating drift, the heart swaying gently in the upper-right two-thirds. Shot 5: camera at chest height, a touch below his eye level, riding alongside; a slow drift-in toward his face, then a still hold on the line. No gimbal smoothness, no digital jitter.
+
+ACTION SEQUENCE (21.0 s)
+SHOT 1 — The speck: one tiny bright glinting dot at the upper-right third (x ~68%, y ~30%) grows — three tiny figures — the falling trio filling the upper-right: the boy in the middle, yelling, eyes squeezed SHUT, empty hands flailing, his yellow raincoat flapping; the bride on his right (screen-left) and the groom on his left (screen-right) diving in beside him, arms stretched toward him. Clouds stream up past them.
+HARD CUT
+SHOT 2 — Split-screen, the catch: one clean diagonal seam from bottom-left corner to top-right corner. UPPER-LEFT PANEL: the bride's hand shoots in from the left edge and CLAMPS the boy's empty right hand, her focused face behind the grip, veil whipping. LOWER-RIGHT PANEL: the groom's hand shoots in from the right edge and CLAMPS his empty left hand. The bride's grip lands first, the groom's a few frames later — shk, shk. Grips at upper-left ~x 30% / y 35% and lower-right ~x 70% / y 65%.
+HARD CUT
+SHOT 3 — The threads and the canopies: wide, the three falling in a row, joined by the hands. Anticipation: both cock their free elbows, reach to their OWN SHOULDERS and PULL the threads — the bride with her bouquet hand. Straight out of the back of each costume a red-and-cream striped canopy streams upward and SNAPS open past the top edge of the frame — the camera lurches up after them. The JOLT: the couple decelerate hard; the boy, held by both hands, swings down and stretches long between them like a pendulum, rebounds; his yell cuts to a hiccup; a second, smaller bounce. Clouds slow to a drift. He hangs limp, eyes shut.
+HARD CUT
+SHOT 4 — The heart: very wide from below and ahead. Two round striped canopies side by side touch at the top-center; with their lines they read as ONE big heart against the blue sky, the three hanging at its bottom point (heart center x ~60%, y ~38%; trio x ~60%, y ~68%). The couple turn their heads and gaze at each other across him; tiny star-sparkles wink around their heads. He hangs between them, eyes still shut.
+HARD CUT
+SHOT 5 — Waking: three-shot waist-up, lines running up out of the couple's own shoulders. The boy hangs stiff, eyes squeezed shut, glasses crooked, a small whimper; the couple gaze at each other above his head. Then one eye cracks open — then both; a blink; a confused glance down at the empty air. He looks to screen-right — the groom, happy, glowing. He looks to screen-left — the bride, happy, glowing. A long shaky exhale, shoulders drop, a wobbly relieved smile — no tears. Sheepish, hoarse from yelling, polite: "Um… could you maybe drop me off at home?" The couple stay lost in each other's eyes; he glances from one to the other, waiting. His face at x ~47% is the brightest readable point; the darkest mass is the groom's black suit.
+
+ANIMATION STYLE
+On twos, held frames on strong poses. Anticipation in the elbow-cock, held frames on the clamped grips and the canopy snap, squash and stretch on the pendulum jolt, follow-through on veil, sashes, raincoat, curls, lines and the breathing canopies. Expressions always on, including in the wides.
+
+PHYSICS
+Free fall at full speed: cloth and hair stream UP. Grips clamp with real pull. Thread pull → canopy pulls free from inside the costume, inflates and snaps open with a hard deceleration that loads their own shoulders. The boy swings, rebounds, settles. Nothing teleports; nobody lets go.
+
+LIGHTING
+Sun high above, out of frame: warm rim on heads and canopy tops; faces lit by cloud bounce. The striped canopies glow translucent where the sun comes through — the warm accent of the sequence. Only one deepest dark per frame — the groom's suit.
+
+AUDIO
+SFX only, no music. Shot 1: high wind; his yell faint, then swelling. Shot 2: wind roar; two clamps — shk, shk. Shot 3: two thread-zips, fabric pulling free, canopies WHUMP-WHUMP; grunts at the jolt; his yell cuts to a hiccup; the roar drops to a breeze. Shot 4: canopies breathing, lines creaking, a soft chime. Shot 5: gentle wind, a small whimper, a gasp, the long exhale; then the ONE English line: "Um… could you maybe drop me off at home?" No other voices.
+
+TECHNICAL PARAMETERS
+Five shots, 21.0 s (3.5 / 2.5 / 3.5 / 3.5 / 8.0 s), FOUR hard cuts. 16:9, 1080p, 24 fps, animation on twos over smooth camera. RESCUE LOCK, PARACHUTE LOCK and HANDS LOCK as above. No tears, no text or graphics. Appearance comes exclusively from the references. Output: single MP4.</pre></div>
+
+<h3>Scene 11 — Back home</h3>
+<div class="card"><p class="meta"><b>Adapts:</b> Scene 11. <b>Inputs:</b> @Image 1 = windswept Theo (A2 frame); @Video 1 = Theo (A3), style only; @Image 2 = apartment (A14); @Image 3 = passport (A9). The source edit used the entrance from one take and a quieter relief shot from another; check that the passport stays on the table in the pause you choose. The source audio line wrote the cheer in Russian ("УРА-А-А!") while the action line said "Hooray!"; this version uses one English word in both places.</p>
+<pre class="p">SCENE CONTEXT
+A stylized 3D animated feature-film beat — the exhale of the whole story. An exhausted, dishevelled teenage boy bursts into his apartment, spots his passport lying on the side table, grabs it, finally breathes out — and then erupts in a triumphant silly cheer. High-end animated feature: painterly textures, sketch-line edges, hand-crafted look, with cinematic but subtly documentary-alive camerawork.
+
+ACTIVE REFERENCES
+@Image 1 — the boy, EXHAUSTED state: black curls blown into a tall lopsided pile and over one lens, glasses crooked, mustard-yellow raincoat half slid off one shoulder, bandana twisted to the side, one sock slumped. This reference controls his CURRENT STATE: keep him dishevelled exactly; do not tidy him up.
+@Video 1 — the boy's STYLE reference: the same character in his clean look. Controls RENDER STYLE and design only — facial features, proportions, eye design, materials, sketch-line edges. His physical state still comes from @Image 1.
+@Image 2 — the apartment: small cozy entry room in painterly watercolor — front door with a frosted-glass sidelight, teal support column and beam, potted monstera, shelves with family photos, coat hook with a yellow umbrella, a small yellow-and-white side table on thin legs, red stools, honey wooden floor. Controls room, furniture, palette and atmosphere only, not framing.
+@Image 3 — the passport: worn dark-red passport, gold lettering and a gold lighthouse emblem, frayed page edges, a doodled corner. 100% matches the reference. It lies flat on the side table near the door.
+
+LOCATION MAP
+The entry room from @Image 2: the door in the midground center with its sidelight glowing, the teal column between camera and door, the monstera beside it, the side table against the right wall with the passport on top. Camera in shot 1 sits low behind the table, aimed at the door. Soft daylight through the sidelight, warm bounce off the floor.
+
+FIRST FRAME AND SPATIAL BLOCKING
+The first frame already holds shot 1: the passport huge in the foreground on the table top, razor sharp, lower-right golden-ratio point; the door small and soft across the room. The boy is NOT in frame yet — he enters on the footstep cue.
+
+FORMAT MODE
+Two segments, one HARD CUT. Real time.
+
+OPTICS
+SEGMENT 1 = 29° short telephoto, camera 0.5 m from the passport at table height, razor-thin focus: passport tack sharp, door in soft bokeh — then one smooth focus rack to the boy at the door. SEGMENT 2 = 47° normal, camera 1.5 m from the boy, low near the table top, tilted up — his face and shoulders against the ceiling beam.
+
+CAMERA
+SEGMENT 1 — locked-off low camera behind the passport, a faint breathing tremor; the move is the focus rack, timed to his entrance, then a subtle rack back as his gaze lands on the passport. SEGMENT 2 — static low upshot, a tiny settle, a barely-there push toward his face on the cheer.
+
+COMPOSITION
+SEGMENT 1: the thing he crossed the whole city for has been lying here the entire time. The passport is the big foreground mass, the single sharp lit pocket; the door small in the upper-left third; the diagonal from passport to door is the leading line. The frosted sidelight silhouettes his entrance.
+SEGMENT 2: relief becoming ridiculous joy. Low upshot, his face just off-center on the left third, the passport at the lower frame edge; the teal column and beam frame him.
+
+ACTION SEQUENCE
+BEAT 1 — Low telephoto insert: the passport fills the foreground, tack sharp. A quiet held beat. Muffled running footsteps grow louder — the door bursts open: the boy appears as a soft blurry shape against the glowing sidelight, breathless, curls wild. Focus racks to him: chest heaving, raincoat half off one shoulder, glasses crooked, eyes darting left, right — then his gaze SNAPS toward the table: he sees it. His whole body freezes mid-breath. Focus racks softly back to the passport for half a beat.
+HARD CUT
+BEAT 2 — Low upshot close by the table, chest-up. His hand comes down and takes the passport, lifting it against his chest with both hands. He shuts his eyes and deflates in one long full-body exhale — "phewww" — shoulders dropping, head tipping back, a curl puffing off his glasses, a beat of total stillness. Then his eyes SNAP open and his face detonates into a huge goofy grin — cheeks ballooning, eyebrows flying up over the glasses — and he shouts at the top of his lungs, voice cracking: "YES!" — thrusting the passport up in both fists. Hold on the funny victorious face.
+
+ANIMATION STYLE
+On twos, held frames on strong poses. Anticipation in the frozen mid-breath and the deep inhale before the cheer; squash and stretch in the ballooning cheeks and the exhale collapse; follow-through on curls, raincoat and bandana settling late after the thrust. Secondary action: fingers trembling as they close on the passport, monstera leaves stirring from the door burst, the door swinging slowly shut behind him, dust motes in the sidelight glow.
+
+PHYSICS
+Heaving breath moves his whole ribcage; the exhale visibly deflates his posture before the cheer snaps it back up. The door has real hinge momentum. The passport has weight — a soft slap as he grabs it, pages fluttering as he thrusts it up. He stays dishevelled as in @Image 1 throughout.
+
+LIGHTING
+Soft warm daylight as the single key: the sidelight is the brightest background mass; a warm shaft falls across the table so the passport holds the sharpest lit pocket of shot 1; in shot 2 the same light lands on his face — cooler in the anxious beat, warmer as he exhales, peaking on the cheer. Palette matching @Image 2.
+
+AUDIO
+No music. Room tone with a ticking clock, muffled running footsteps growing louder, the door bursting open and creaking shut, his ragged breathing, the slap of his hand on the passport, one long shaky exhale, a beat of silence, then the single shout "YES!" with a tiny echo, and fluttering pages. No other voices, no captions.</pre></div>
+
+<h3>Scene 12 — Back at check-in, then the background pass</h3>
+<div class="card"><p class="meta"><b>Adapts:</b> Scene 12 and its background pass. <b>Inputs:</b> @Image 1 = agent; @Image 2 = suitcase; @Image 3 = birdcage; @Image 4 = Pistachio the parrot; @Image 5 = boarding pass; @Video 1 = Theo (A3). The source's early takes had glass between agent and girl, eyes too big, and a new hairstyle; the fixes were an open counter, normal eye size, a smaller reaction, and the pet clearly visible beside the hero. The source prompt still said "eyes widening"; choose the subtler take.</p>
+<pre class="p">FORMAT: Painted animated shot, ONE take, no cuts, 6.0s, real-time, 16:9. Over-the-shoulder medium shot from behind the check-in agent, facing the boy across an OPEN counter with no glass. The twist beat.
+REFERENCES: @Image 1 — the agent (near-left foreground, soft): navy vest shoulder, silver hair, the edge of his half-moon glasses. @Video 1 — the boy (sharp, across the counter): black curls still a little dishevelled, mustard-yellow raincoat, red bandana, round glasses; his eyes keep their normal size and shape. @Image 2 — the suitcase: silver hard-shell with travel stickers. @Image 3 — the domed brass birdcage riding on top of it, door toward camera. @Image 4 — the parrot inside: green with a yellow crest, amber eyes; ASLEEP at the start, head tucked into its feathers.
+CAMERA: locked OTS, the agent's shoulder and head soft in near-left, the boy the sharp plane; the suitcase-with-cage stands at the boy's side in the lower-right of frame, close enough to read the parrot. No cuts, no zoom.
+ACTION: the agent turns to the boy, extends the boarding pass @Image 5, and says in English, lip-synced, warm and matter-of-fact: "Okay, here's your boarding pass! Now your parrot's passport, please." Reaction in strict order: the boy takes a calm half-beat — small polite smile — then the words land: his face slides into quiet SHOCK, the smile dying, body going statue-still — and, body frozen, ONLY HIS PUPILS crawl slowly sideways toward the cage at lower-right. Exactly on the end of the line, the sleeping parrot's head pops up, its amber eyes SNAP open, and its yellow crest springs straight up. Hold the double freeze — his sideways pupils, its wide eyes and raised crest — to the last frame.
+AUDIO: the one spoken English line, clean and close; hall murmur dipping into a beat of silence after it; one tiny feather rustle as the crest springs up. STRICTLY NO MUSIC; no other dialogue; the parrot makes no voice.
+LOCKS: one line of dialogue only; reaction order fixed (calm → shock → pupils-only crawl → parrot's eyes and crest); his body and head never move after the freeze; the parrot stays inside, the cage door never opens; characters exactly per their references, slightly dishevelled curls the only deviation; no text beyond the boarding pass in his hand, no logos, no watermarks.</pre>
+<p class="meta"><b>Background pass</b> (video edit on the selected take; @Image 1 = a five-person crowd reference cut from A5; @Video 1 = the selected clip):</p>
+<pre class="p">Add the five people from @Image 1 to the background of @Video 1. Two walk slowly through the airport, one in each direction. The other three stay standing, with small natural movements.</pre>
+<p class="meta"><b>MAGI-2 variant (no Seedance):</b> MAGI-2 has no video edit, so put the background people into the take itself. Attach the five-person crowd reference from A5 as @Image 6 (6 images + 1 video, within the MAGI-2 limits). Add this line to the Scene 12 prompt after CAMERA, and skip the background pass. Risk: the people can pull attention from the reaction. If they break the take, keep a take without them; the source used the edit to keep its selected take unchanged.</p>
+<pre class="p">BACKGROUND: @Image 6 — five travellers, soft and out of focus in the hall behind the boy. Two walk slowly through the airport, one in each direction. The other three stay standing, with small natural movements. They never cross in front of the boy, the suitcase or the cage, and they never look at the camera.</pre></div>
+
+<h2 id="post">7. Edit, post and budget</h2>
+<ul>
+<li><b>Edit during production.</b> Put each selected shot into the rough cut as it arrives. Check screen direction, prop placement, character state and reaction timing against the shots before and after. Previs timing is a guide: Seedance does not follow the input video's timing exactly.</li>
+<li><b>Generation directors.</b> The source team had each person who generated a sequence also edit it before the final montage.</li>
+<li><b>Color.</b> Compare adjacent shots and correct by hand so color does not jump between scenes.</li>
+<li><b>Sound.</b> Voices and effects come from the generations; a sound team cleans them by hand. The source says the voices "still sound a little AI-generated". Add music in the edit; every prompt here says no music.</li>
+<li><b>Source budget for scale.</b> Passport Rush (5 min): 3–4 weeks, a core team of 9, about 15,000 generations, about $30,000 of credits including all tests. The team's estimate for the same film made traditionally: about 1 year and $300,000–$750,000. My inference, not a measurement: Last Call has the same 12 scenes, so a cost of the same order is likely.</li>
+<li><b>Before any batch,</b> ask Claude for the credit cost and approve it. Draft at 480p where Higgsfield allows it; regenerate only approved takes at full quality.</li>
+</ul>
+
+<h2 id="magi">8. MAGI-2 option (not in the sources)</h2>
+<p><b>Decision: MAGI-2 for all video, no Seedance.</b> MAGI-2 (Sand AI, Higgsfield model ID <code>magi_2</code>) is a second video model on the Plus plan. The sources used only Seedance 2.5. Nobody has run the prompts on this page on MAGI-2. Prices below are Higgsfield quotes from 2026-11-30; no credits were spent to get them.</p>
+
+<h3>Price per second</h3>
+<table>
+<tr><th>Model</th><th>Resolution</th><th>Credits per second</th><th>10 s clip</th></tr>
+<tr><td>MAGI-2</td><td>1080p (only option)</td><td>2.5</td><td>25</td></tr>
+<tr><td>Seedance 2.5</td><td>480p or draft</td><td>3</td><td>30</td></tr>
+<tr><td>Seedance 2.5</td><td>720p</td><td>7</td><td>70</td></tr>
+<tr><td>Seedance 2.5</td><td>1080p</td><td>16</td><td>160</td></tr>
+</table>
+<p class="meta">MAGI-2 is linear: 5 s = 12.5, 30 s = 75. Audio on or off does not change the price for either model. The quotes had no reference media; a price with references is not yet quoted. A MAGI-2 take is already 1080p, so the "draft at 480p, then regenerate at full quality" step (workflow rule 14) does not apply to it.</p>
+
+<h3>Settings</h3>
+<ul>
+<li><code>model: magi_2</code>, <code>duration</code> 4–30 s (whole seconds), <code>resolution: 1080p</code>, aspect ratio 21:9, 16:9, 4:3, 1:1, 3:4 or 9:16.</li>
+<li><code>enhance_prompt: false</code> (the default). Keep it off: a rewritten prompt can lose the LOCK lines.</li>
+<li><code>generate_audio: true</code> for dialogue scenes, the same as the Seedance prompts.</li>
+<li><code>seed</code>: set a fixed seed to repeat a good take with a small prompt change. Seedance 2.5 has no seed setting.</li>
+<li>References: up to 10 images (role <code>image_references</code>), up to 5 videos (2–30 s each, 30 s total), up to 5 audio clips. Attach them in the order the prompt names them, as in workflow rule 10.</li>
+</ul>
+
+<h3>Fit with this page</h3>
+<table>
+<tr><th>Item</th><th>Status</th><th>Action</th></tr>
+<tr><td>Image references</td><td>Scene 6 uses 11; MAGI-2 accepts 10. All other prompts use 9 or fewer.</td><td>For Scene 6, put the snail and rocket balloons on one sheet as @Image 3, then renumber @Image 5–11 to @Image 4–10 in the prompt.</td></tr>
+<tr><td>Video references</td><td>Maximum on the page is 2 per prompt. The longest is A3 at 12 s.</td><td>None.</td></tr>
+<tr><td>First frame</td><td>MAGI-2 cannot use <code>start_image</code> together with references. The FIRST FRAME blocks on this page are prompt text, not attached images.</td><td>None.</td></tr>
+<tr><td>Scene 12 background pass</td><td>MAGI-2 has no video edit or video extension mode.</td><td>Use the Scene 12 MAGI-2 variant: the background people go into the take, and the edit pass is skipped.</td></tr>
+<tr><td>480p drafts</td><td>Not available on MAGI-2.</td><td>None: a 1080p MAGI-2 take costs less than a 480p Seedance draft.</td></tr>
+<tr><td>Draft finalization</td><td>A Seedance draft can only be finished on Seedance; a MAGI-2 take cannot move to Seedance.</td><td>Choose the model per scene before its first batch.</td></tr>
+<tr><td>Prompt behaviour</td><td>Untested: <code>@Image N</code> / <code>@Video N</code> tag reading, painted 3D on twos, hard cuts inside one generation, physics locks, lip sync, identity from a video reference.</td><td>Run the test below.</td></tr>
+</table>
+
+<h3>Whole-film estimate with MAGI-2</h3>
+<p>MAGI-2 for all video except the Scene 12 edit (Seedance 2.5 at 16 credits/s). Same attempt counts as the Seedance estimate, with each draft-plus-final pair counted as one MAGI-2 attempt. Video: 138 s of scenes plus 26 s of reference videos (A2 5 s assumed, A3 12 s, A13 9 s). Scene durations not stated on the page are assumed: Scene 1 15 s, Scene 4 part 1 8 s, Scene 5 10 s, Scene 6 8 s, Scene 8 8 s, Scene 11 12 s. Images stay on SOUL 2.0 (0.12 credits) and Seedream 5.0 Pro (2.5 credits). Dollars use the 4,000-credit top-up price, $210.53, about $0.053 per credit.</p>
+<table>
+<tr><th>Case</th><th>Attempts per take</th><th>Seedance 2.5 only</th><th>MAGI-2 + Seedance edit</th><th>MAGI-2 only (chosen)</th></tr>
+<tr><td>Lean</td><td>10</td><td>9,031 credits, $475</td><td>4,453 credits, $234</td><td>4,261 credits, $224</td></tr>
+<tr><td>Typical</td><td>23</td><td>17,536 credits, $923</td><td>10,090 credits, $531</td><td>9,802 credits, $516</td></tr>
+<tr><td>Heavy</td><td>45</td><td>32,377 credits, $1,704</td><td>19,699 credits, $1,037</td><td>19,219 credits, $1,012</td></tr>
+</table>
+<p class="meta">MAGI-2 only removes the Scene 12 edit (6 s at 16 credits/s, 2, 3 or 5 attempts: 192, 288 or 480 credits). The Scene 12 take is already in the 138 s.</p>
+<div class="note">The attempt counts are assumptions. The saving holds only if MAGI-2 needs about as many attempts as Seedance 2.5. If it needs about twice as many, most of the saving is lost. The source's measured figure is about $30,000 for about 15,000 generations on a 5-minute film.</div>
+
+<h3>MAGI-2 pilot before full production (about 180 credits of video)</h3>
+<ol>
+<li>Make the assets the pilot needs: A1, then A3's inputs, then the Scene 3 inputs (SOUL 2.0 and Seedream 5.0 Pro).</li>
+<li>Run A3 (12 s, 1:1) 4 times on MAGI-2: 120 credits. Use the A3 prompt unchanged.</li>
+<li>Run Scene 3 (6 s) 4 times on MAGI-2: 60 credits. It tests physics, the hard cut and the tyre and skid locks.</li>
+<li>Count the usable takes. Check identity, style, <code>@Image N</code> tag reading and lock compliance.</li>
+<li>If the usable rate is near the assumed attempt counts, continue with all scenes on MAGI-2. If not, stop and review the plan before more spending.</li>
+</ol>
+
+<h2 id="gaps">9. What the sources did not contain</h2>
+<p>These items were written new for this page, or must be made by you:</p>
+<ul>
+<li>The original heroine, taxi, driver and highway prompts. The article points to the earlier "Blender + Higgsfield teaser" breakdown, which is not in this folder. A1 and A7 are new.</li>
+<li>The bride, red ninja, original Yukki photo-to-balloon step, check-in layouts, street crowd, serpentine road, sky, apartment, passport, suitcase, carrier, backpack and agent prompts. The source keeps these in its project library. A8–A10, A12, A14 and A15 are new and untested.</li>
+<li>Shortened prompts: Scene 3 drops the source's separate "FORMAT MODE", "TERRAIN" and "WHEEL RULE" paragraphs (their content sits in the locks); Scene 4 part 1 shortens its PHYSICS; Scene 5 drops the source's unused curved-world note; Scene 7 is one merged prompt (the source's part 1 shot 3 is replaced by the refined part 2 shot 3); Scenes 6, 9, 10 and 11 shorten their animation-principle and physics paragraphs. Every lock from the source is kept.</li>
+<li>The opening of the priest's wind-test prompt (the source prints only STYLE, QUALITY and POSITIVE CONSTRAINTS). A13's opening follows the girl's wind test.</li>
+<li>All Blender files. Section 5 gives a spec for each previs.</li>
+<li>Composition frames for Scene 1 (@Image 1–3). The source took them from its own early generations. Make your first Scene 1 batch, then take the three frames.</li>
+</ul>
+
+</main>
+<script>
+document.querySelectorAll('pre.p').forEach(function(p){var w=document.createElement('div');w.className='wrap';p.parentNode.insertBefore(w,p);w.appendChild(p);var b=document.createElement('button');b.className='cp';b.textContent='Copy';b.onclick=function(){navigator.clipboard.writeText(p.innerText).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1200)})};w.appendChild(b)});
+</script>
+</body>
+</html>

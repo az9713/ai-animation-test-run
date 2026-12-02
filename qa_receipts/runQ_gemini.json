@@ -1,0 +1,28 @@
+{
+  "defects": [
+    {
+      "start_s": 53.8,
+      "end_s": 54.2,
+      "type": "physics",
+      "severity": "major",
+      "what": "The bride and groom characters instantly pop into existence on the balloon in a single frame."
+    },
+    {
+      "start_s": 110.8,
+      "end_s": 111.2,
+      "type": "physics",
+      "severity": "major",
+      "what": "Parachutes instantly appear fully deployed above the characters without any deployment animation."
+    }
+  ],
+  "entertainment_1_10": 7,
+  "intent_met": true,
+  "clean_ranges": [
+    [0.0, 53.8],
+    [54.2, 110.8],
+    [111.2, 128.5]
+  ],
+  "verdict": "use",
+  "trim": "",
+  "summary": "High-quality stylized animation with a clear narrative. Characters match references well. Two instances of objects or characters popping into frame without transition during the fast-paced dream sequence."
+}

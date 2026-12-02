@@ -1,0 +1,28 @@
+{
+  "defects": [
+    {
+      "start_s": 14.0,
+      "end_s": 25.0,
+      "type": "morphing",
+      "severity": "major",
+      "what": "Gift box disappears from backpack."
+    },
+    {
+      "start_s": 111.0,
+      "end_s": 121.0,
+      "type": "physics",
+      "severity": "minor",
+      "what": "Parachute lines attach without harnesses."
+    }
+  ],
+  "entertainment_1_10": 7,
+  "intent_met": true,
+  "clean_ranges": [
+    [0.0, 14.0],
+    [25.0, 111.0],
+    [121.0, 128.834]
+  ],
+  "verdict": "use",
+  "trim": "",
+  "summary": "Stylized short with clear narrative. Minor continuity and physics issues noted."
+}
